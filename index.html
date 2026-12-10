@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ============================================================
+     サイト名は未定（2026-12-09 ユーザー決定：remote.aisupports.cc で先行開始）。
+     正式名称が決まったら、このページ内の表示名を
+     一括置換してください（タイトル・ロゴ・見出し・フッター）。
+     ============================================================ -->
+<title>地方の人材不足を、リモートワークで解決する｜remote.aisupports.cc</title>
+<meta name="description" content="地方企業の人手不足を、リモートワークで解決する情報サイト。いきなり正社員募集ではなく、まずリモートで小さく繋がり、相性が合えば正社員へ。個人情報は一切持ちません。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf6ee;
+  --cream-2:#f3ecdd;
+  --ink:#2b2b26;
+  --ink-soft:#5c584c;
+  --teal:#0f766e;
+  --teal-dark:#0b5952;
+  --teal-soft:#e2efec;
+  --amber:#d97706;
+  --amber-soft:#fbf0da;
+  --line:#e3dcc9;
+  --card:#fffdf8;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(60,50,20,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans JP",sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,.mincho{font-family:"Zen Old Mincho",serif}
+img,svg{max-width:100%;display:block}
+a{color:var(--teal-dark)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,246,238,.9);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-name{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:1.3rem;letter-spacing:.04em}
+.logo-name small{font-size:.62rem;font-family:"Noto Sans JP",sans-serif;font-weight:500;color:var(--ink-soft);display:block;letter-spacing:.14em;line-height:1.2}
+nav.main-nav{display:flex;gap:26px;align-items:center}
+nav.main-nav a{text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:500}
+nav.main-nav a:hover{color:var(--teal)}
+.btn{
+  display:inline-block;text-decoration:none;font-weight:700;
+  padding:12px 26px;border-radius:999px;font-size:.95rem;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.28)}
+.btn-amber{background:var(--amber);color:#fff;box-shadow:0 8px 20px rgba(217,119,6,.28)}
+.btn-ghost{background:transparent;color:var(--teal-dark);border:2px solid var(--teal)}
+.btn-small{padding:9px 20px;font-size:.85rem}
+@media(max-width:760px){nav.main-nav a:not(.btn){display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:84px 0 70px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(560px 300px at 85% 8%, rgba(217,119,6,.13), transparent 60%),
+    radial-gradient(640px 380px at 8% 90%, rgba(15,118,110,.12), transparent 60%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
+.hero-eyebrow{
+  display:inline-block;background:var(--amber-soft);color:#92580a;
+  font-size:.8rem;font-weight:700;letter-spacing:.08em;
+  padding:6px 14px;border-radius:999px;margin-bottom:22px;
+}
+.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:900;line-height:1.45;letter-spacing:.02em}
+.hero h1 .hl{color:var(--teal);position:relative;white-space:nowrap}
+.hero h1 .hl::after{
+  content:"";position:absolute;left:0;right:0;bottom:.08em;height:.32em;
+  background:rgba(217,119,6,.35);z-index:-1;border-radius:3px;
+}
+.hero-lead{margin:26px 0 32px;color:var(--ink-soft);font-size:1.02rem}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{margin-top:18px;font-size:.82rem;color:var(--ink-soft)}
+.hero-art{
+  background:linear-gradient(165deg,#fffdf8 0%,#f8f1e1 100%);border:1px solid var(--line);border-radius:24px;
+  box-shadow:var(--shadow);padding:18px;
+}
+/* hero illustration: fine line art + glass UI */
+.ha-shadow{filter:drop-shadow(0 12px 16px rgba(60,50,20,.12))}
+.ha-shadow-sm{filter:drop-shadow(0 7px 12px rgba(60,50,20,.10))}
+.ha-layer{will-change:transform}
+.ha-float{transform-box:fill-box;transform-origin:center;animation:haFloat 6s ease-in-out infinite}
+.ha-float.slow{animation-duration:7.6s}
+.ha-float.fast{animation-duration:4.6s}
+.ha-float.dly{animation-delay:1.3s}
+.ha-float.dly2{animation-delay:2.4s}
+@keyframes haFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ha-flow{stroke-dasharray:.1 9.9;animation:haDash 3.2s linear infinite}
+.ha-flow.slow{animation-duration:4.6s}
+@keyframes haDash{to{stroke-dashoffset:-40}}
+.ha-pulse{transform-box:fill-box;transform-origin:center;animation:haPulse 2.4s ease-in-out infinite}
+@keyframes haPulse{0%,100%{opacity:1}50%{opacity:.3}}
+.ha-halo{transform-box:fill-box;transform-origin:center;animation:haHalo 3.4s ease-in-out infinite}
+@keyframes haHalo{0%,100%{opacity:.10;transform:scale(1)}50%{opacity:.22;transform:scale(1.3)}}
+@media(prefers-reduced-motion:reduce){
+  .ha-float,.ha-flow,.ha-pulse,.ha-halo{animation:none}
+}
+
+/* ---------- sections ---------- */
+section{padding:78px 0}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 48px}
+.sec-tag{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.22em;
+  color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:4px 16px;margin-bottom:18px;
+}
+.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:900;line-height:1.5}
+.sec-head p{margin-top:16px;color:var(--ink-soft)}
+.alt-bg{background:var(--cream-2)}
+
+/* ---------- story ---------- */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:stretch}
+@media(max-width:880px){.story-grid{grid-template-columns:1fr}}
+.story-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px}
+.story-card h3{font-size:1.15rem;font-weight:700;margin-bottom:10px}
+.story-card p{color:var(--ink-soft);font-size:.95rem}
+.fig-note{font-size:.75rem;color:var(--ink-soft);text-align:right;margin-top:10px}
+.story-text{display:flex;flex-direction:column;gap:22px;justify-content:center}
+.story-point{display:flex;gap:16px}
+.story-point .num{
+  flex:none;width:44px;height:44px;border-radius:50%;
+  background:var(--teal-soft);color:var(--teal-dark);
+  font-family:"Zen Old Mincho",serif;font-weight:900;font-size:1.15rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.story-point h3{font-size:1.08rem;margin-bottom:4px}
+.story-point p{color:var(--ink-soft);font-size:.94rem}
+
+/* ---------- flow ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:stretch}
+@media(max-width:880px){.flow{grid-template-columns:1fr;gap:14px}}
+.flow-step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 22px;position:relative;box-shadow:var(--shadow);
+}
+.flow-step + .flow-step{margin-left:26px}
+@media(max-width:880px){.flow-step + .flow-step{margin-left:0}}
+.flow-step + .flow-step::before{
+  content:"";position:absolute;left:-21px;top:50%;transform:translateY(-50%);
+  border-left:12px solid var(--amber);border-top:8px solid transparent;border-bottom:8px solid transparent;
+}
+@media(max-width:880px){.flow-step + .flow-step::before{left:50%;top:-16px;transform:translateX(-50%) rotate(90deg)}}
+.flow-step .step-no{font-size:.72rem;font-weight:700;letter-spacing:.2em;color:var(--amber)}
+.flow-step h3{font-size:1.12rem;margin:8px 0 8px;line-height:1.5}
+.flow-step p{font-size:.9rem;color:var(--ink-soft)}
+.flow-step.final{background:linear-gradient(150deg,var(--teal),var(--teal-dark));border-color:var(--teal-dark)}
+.flow-step.final h3,.flow-step.final p{color:#fff}
+.flow-step.final .step-no{color:#ffd9a0}
+
+/* ---------- features ---------- */
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:760px){.features{grid-template-columns:1fr}}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px;box-shadow:var(--shadow);display:flex;gap:18px;
+}
+.feature .icon{
+  flex:none;width:54px;height:54px;border-radius:15px;
+  background:var(--teal-soft);display:flex;align-items:center;justify-content:center;
+}
+.feature h3{font-size:1.08rem;margin-bottom:6px}
+.feature p{font-size:.92rem;color:var(--ink-soft)}
+.feature .big{font-family:"Zen Old Mincho",serif;font-weight:900;color:var(--teal-dark)}
+
+/* ---------- jobs ---------- */
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:880px){.jobs{grid-template-columns:1fr}}
+.job{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
+  transition:transform .2s ease;
+}
+.job:hover{transform:translateY(-4px)}
+.job-tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark)}
+.tag.amber{background:var(--amber-soft);color:#92580a}
+.job h3{font-size:1.08rem;line-height:1.55}
+.job .meta{font-size:.85rem;color:var(--ink-soft)}
+.job p{font-size:.9rem;color:var(--ink-soft);flex:1}
+.job .company{font-size:.82rem;font-weight:700;color:var(--ink)}
+.mock-note{text-align:center;font-size:.8rem;color:var(--ink-soft);margin-top:20px}
+
+/* ---------- two-col CTA ---------- */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}}
+.cta-card{border-radius:24px;padding:38px;box-shadow:var(--shadow)}
+.cta-card h3{font-size:1.45rem;font-weight:900;line-height:1.5;margin-bottom:14px}
+.cta-card p{font-size:.94rem;margin-bottom:22px}
+.cta-company{background:linear-gradient(150deg,var(--teal),var(--teal-dark));color:#fff}
+.cta-company p{color:#dff0ec}
+.cta-worker{background:var(--card);border:1px solid var(--line)}
+.cta-worker p{color:var(--ink-soft)}
+.steps-mini{list-style:none;margin:0 0 24px;display:flex;flex-direction:column;gap:10px;font-size:.92rem}
+.steps-mini li{display:flex;gap:10px;align-items:flex-start}
+.steps-mini .dot{
+  flex:none;width:24px;height:24px;border-radius:50%;margin-top:3px;
+  background:rgba(255,255,255,.22);color:#fff;font-size:.75rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.cta-worker .steps-mini .dot{background:var(--amber-soft);color:#92580a}
+
+/* ---------- link section ---------- */
+.link-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.link-cards{grid-template-columns:1fr}}
+.link-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);
+  display:block;transition:transform .2s ease;
+}
+.link-card:hover{transform:translateY(-4px)}
+.link-card .ext{font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--amber)}
+.link-card h3{font-size:1.25rem;margin:8px 0}
+.link-card p{font-size:.92rem;color:var(--ink-soft)}
+
+/* ---------- footer ---------- */
+footer{background:#26241d;color:#cfc9b8;padding:56px 0 36px;margin-top:0}
+footer .logo-name{color:#f5efdf}
+footer .logo-name small{color:#a49d88}
+.footer-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:36px}
+footer nav{display:flex;flex-direction:column;gap:8px}
+footer nav a{color:#cfc9b8;text-decoration:none;font-size:.9rem}
+footer nav a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #3d3a30;padding-top:22px;font-size:.78rem;color:#a49d88;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .floaty{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="トップへ">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="7" r="3.2" fill="#fff"/><circle cx="17" cy="17" r="3.2" fill="#ffd9a0"/><path d="M9.5 9.5 14.5 14.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="logo-name">リモートワーク支援<small>REMOTE.AISUPPORTS.CC</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="#story">なぜ今なのか</a>
+      <a href="#flow">つながり方</a>
+      <a href="#jobs">案件の例</a>
+      <a href="#for-worker">働きたい方へ</a>
+      <a class="btn btn-primary btn-small" href="#for-company">企業さまへ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal visible">
+        <span class="hero-eyebrow">地方企業 × 都市部の人材 をつなぐ場所</span>
+        <h1>人材不足を、<br><span class="hl">小さく</span>解決する。</h1>
+        <p class="hero-lead">
+          いきなり正社員を募集しなくて大丈夫です。まずはリモートで小さな仕事から繋がり、
+          お互いの相性が合えば、正社員雇用へ。その一歩目を、ここから。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#for-company">案件を載せる（企業さま）</a>
+          <a class="btn btn-ghost" href="#jobs">案件の例を見る</a>
+        </div>
+        <p class="hero-note">※ このサイトは個人情報を持ちません。応募・連絡は企業へ直接どうぞ。</p>
+      </div>
+      <div class="hero-art reveal visible d1" aria-hidden="true">
+        <svg viewBox="0 0 480 360" role="img" aria-label="地方のお店と都市部の自宅で働く人が、ビデオ会議やチャットでつながるイラスト">
+  <defs>
+    <linearGradient id="haTeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14a08f"/><stop offset="1" stop-color="#0b5952"/>
+    </linearGradient>
+    <linearGradient id="haAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8930c"/><stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="haGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".94"/><stop offset="1" stop-color="#ffffff" stop-opacity=".62"/>
+    </linearGradient>
+    <radialGradient id="haGlowTeal" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#0f766e" stop-opacity=".15"/><stop offset="1" stop-color="#0f766e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haGlowAmber" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#d97706" stop-opacity=".14"/><stop offset="1" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="haDots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.5" fill="#0f766e" opacity=".10"/>
+    </pattern>
+    <clipPath id="haAvClip"><circle cx="218" cy="273" r="13"/></clipPath>
+    <clipPath id="haTileL"><rect x="178" y="96" width="64" height="42" rx="8"/></clipPath>
+    <clipPath id="haTileR"><rect x="250" y="96" width="64" height="42" rx="8"/></clipPath>
+    <clipPath id="haWinClip"><rect x="346" y="230" width="44" height="38" rx="6"/></clipPath>
+  </defs>
+
+  <!-- background: dot grid + soft glows -->
+  <rect x="0" y="0" width="480" height="360" fill="url(#haDots)"/>
+  <g class="ha-layer" data-depth="0.15">
+    <ellipse cx="100" cy="88" rx="165" ry="118" fill="url(#haGlowTeal)"/>
+    <ellipse cx="398" cy="282" rx="175" ry="122" fill="url(#haGlowAmber)"/>
+  </g>
+
+  <!-- ground -->
+  <ellipse cx="103" cy="313" rx="88" ry="6" fill="#3c3214" opacity=".05"/>
+  <ellipse cx="386" cy="313" rx="90" ry="6" fill="#3c3214" opacity=".05"/>
+  <line x1="22" y1="313" x2="458" y2="313" stroke="#e3dcc9" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- flowing connection lines -->
+  <g fill="none" stroke-linecap="round">
+    <path class="ha-flow slow" d="M124 146 C 190 16, 298 16, 378 156" stroke="#0f766e" stroke-width="2.4" opacity=".45"/>
+    <path class="ha-flow" d="M160 210 C 176 194, 184 182, 190 168" stroke="#d97706" stroke-width="2.2" opacity=".6"/>
+    <path class="ha-flow" d="M296 168 C 306 186, 322 198, 334 208" stroke="#0f766e" stroke-width="2.2" opacity=".55"/>
+  </g>
+  <circle class="ha-halo" cx="124" cy="146" r="9" fill="#0f766e"/>
+  <circle class="ha-halo" cx="378" cy="156" r="9" fill="#d97706" style="animation-delay:1.2s"/>
+  <circle cx="124" cy="146" r="4.5" fill="#fffdf8" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="378" cy="156" r="4.5" fill="#fffdf8" stroke="#d97706" stroke-width="2"/>
+
+  <!-- sparkles -->
+  <g fill="none" stroke-linecap="round">
+    <path class="ha-float fast" d="M54 78 v14 M47 85 h14" stroke="#d97706" stroke-width="2" opacity=".5"/>
+    <path class="ha-float fast dly2" d="M440 130 v11 M434.5 135.5 h11" stroke="#0f766e" stroke-width="2" opacity=".45"/>
+  </g>
+  <circle class="ha-float fast dly" cx="232" cy="30" r="3" fill="#0f766e" opacity=".28"/>
+  <circle class="ha-float fast" cx="24" cy="150" r="2.6" fill="#d97706" opacity=".35"/>
+  <circle class="ha-float fast dly2" cx="458" cy="262" r="3" fill="#0f766e" opacity=".25"/>
+
+  <!-- left: local shop (line art) -->
+  <g class="ha-layer" data-depth="0.35"><g class="ha-float slow"><g class="ha-shadow-sm">
+    <rect x="44" y="196" width="118" height="116" rx="10" fill="#fffdf8" stroke="#0b5952" stroke-width="1.6"/>
+    <path d="M34 202 L103 156 L172 202" fill="#0f766e" fill-opacity=".07" stroke="#0b5952" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="134" y="150" width="11" height="28" rx="2" fill="#fffdf8" stroke="#0b5952" stroke-width="1.4"/>
+    <rect x="50" y="208" width="106" height="15" rx="7.5" fill="url(#haAmber)"/>
+    <g stroke="#ffffff" stroke-width="3" opacity=".22">
+      <line x1="67" y1="209" x2="67" y2="222"/><line x1="84" y1="209" x2="84" y2="222"/><line x1="101" y1="209" x2="101" y2="222"/><line x1="118" y1="209" x2="118" y2="222"/><line x1="135" y1="209" x2="135" y2="222"/>
+    </g>
+    <rect x="56" y="238" width="24" height="26" rx="4" fill="#e2efec" stroke="#0f766e" stroke-width="1.1"/>
+    <line x1="68" y1="238" x2="68" y2="264" stroke="#0f766e" stroke-width="1" opacity=".5"/>
+    <line x1="56" y1="251" x2="80" y2="251" stroke="#0f766e" stroke-width="1" opacity=".5"/>
+    <rect x="126" y="238" width="24" height="26" rx="4" fill="#e2efec" stroke="#0f766e" stroke-width="1.1"/>
+    <line x1="138" y1="238" x2="138" y2="264" stroke="#0f766e" stroke-width="1" opacity=".5"/>
+    <line x1="126" y1="251" x2="150" y2="251" stroke="#0f766e" stroke-width="1" opacity=".5"/>
+    <rect x="90" y="250" width="26" height="62" rx="4" fill="#0f766e"/>
+    <circle cx="110" cy="282" r="2.2" fill="#ffd9a0"/>
+    <rect x="84" y="310" width="38" height="5" rx="2.5" fill="#e3dcc9"/>
+    <path d="M57 300 h14 l-2.5 12 h-9 Z" fill="#d97706" opacity=".85"/>
+    <path d="M64 300 c-6-8-12-9-15-8 M64 300 c0-10 4-14 8-16 M64 300 c6-7 12-8 14-7" stroke="#0f766e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <rect x="56" y="322" width="94" height="19" rx="9.5" fill="#ffffff" fill-opacity=".92" stroke="#e3dcc9"/>
+    <text x="103" y="335.5" text-anchor="middle" font-size="10" font-weight="700" fill="#5c584c" font-family="'Noto Sans JP',sans-serif">地方のお店</text>
+  </g></g></g>
+
+  <!-- right: remote worker's home (line art) -->
+  <g class="ha-layer" data-depth="0.35"><g class="ha-float slow dly"><g class="ha-shadow-sm">
+    <rect x="328" y="212" width="116" height="100" rx="8" fill="#fffdf8" stroke="#0b5952" stroke-width="1.6"/>
+    <path d="M316 216 L386 166 L456 216" fill="#d97706" fill-opacity=".10" stroke="#d97706" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="419" y="174" width="11" height="26" rx="2" fill="#fffdf8" stroke="#d97706" stroke-width="1.4"/>
+    <circle cx="386" cy="197" r="7" fill="#fffdf8" stroke="#d97706" stroke-width="1.3"/>
+    <rect x="346" y="230" width="44" height="38" rx="6" fill="#fbf0da"/>
+    <image href="assets/scene-desk.webp" x="346" y="230" width="44" height="38" preserveAspectRatio="xMidYMid slice" clip-path="url(#haWinClip)"/>
+    <rect x="346" y="230" width="44" height="38" rx="6" fill="none" stroke="#e3dcc9"/>
+    <rect x="404" y="256" width="24" height="56" rx="4" fill="#e2efec" stroke="#0f766e" stroke-width="1.1"/>
+    <circle cx="410" cy="285" r="2" fill="#0f766e"/>
+    <path d="M392 300 h12 l-2 12 h-8 Z" fill="#0f766e" opacity=".8"/>
+    <path d="M398 300 c-5-7-10-8-13-7 M398 300 c1-9 5-12 9-14 M398 300 c5-6 10-7 12-6" stroke="#0f766e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <rect x="339" y="322" width="94" height="19" rx="9.5" fill="#ffffff" fill-opacity=".92" stroke="#e3dcc9"/>
+    <text x="386" y="335.5" text-anchor="middle" font-size="10" font-weight="700" fill="#5c584c" font-family="'Noto Sans JP',sans-serif">都市部の自宅</text>
+  </g></g></g>
+
+  <!-- profile card (glass UI) -->
+  <g class="ha-layer" data-depth="1"><g class="ha-float dly2"><g class="ha-shadow">
+    <rect x="192" y="246" width="124" height="54" rx="13" fill="url(#haGlass)" stroke="#0f766e" stroke-opacity=".3"/>
+    <circle cx="218" cy="273" r="13" fill="#fbf0da"/>
+    <image href="assets/avatar-woman.webp" x="205" y="260" width="26" height="26" preserveAspectRatio="xMidYMid slice" clip-path="url(#haAvClip)"/>
+    <circle cx="218" cy="273" r="13" fill="none" stroke="#d97706" stroke-width="1.3"/>
+    <circle cx="229" cy="284" r="6" fill="#0f766e" stroke="#fffdf8" stroke-width="1.6"/>
+    <path d="M226.2 284.2 l2 2 3.8-4" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="240" y="257" width="56" height="7" rx="3.5" fill="#ded6c2"/>
+    <rect x="240" y="269" width="40" height="6" rx="3" fill="#eae2cd"/>
+    <rect x="240" y="282" width="48" height="12" rx="6" fill="#e2efec"/>
+    <text x="264" y="291" text-anchor="middle" font-size="8" font-weight="700" fill="#0b5952" font-family="'Noto Sans JP',sans-serif">リモート勤務</text>
+  </g></g></g>
+
+  <!-- video call window (glass UI) -->
+  <g class="ha-layer" data-depth="0.8"><g class="ha-float"><g class="ha-shadow">
+    <rect x="168" y="60" width="158" height="104" rx="14" fill="url(#haGlass)" stroke="#0f766e" stroke-opacity=".35" stroke-width="1.2"/>
+    <circle cx="184" cy="76" r="3" fill="#ddd5bf"/>
+    <circle cx="196" cy="76" r="3" fill="#ddd5bf"/>
+    <circle cx="208" cy="76" r="3" fill="#ddd5bf"/>
+    <rect x="270" y="68" width="48" height="16" rx="8" fill="#e2efec"/>
+    <circle class="ha-pulse" cx="280" cy="76" r="3.4" fill="#0f766e"/>
+    <text x="287" y="79.5" font-size="8.5" font-weight="700" fill="#0b5952" font-family="'Noto Sans JP',sans-serif">会議中</text>
+    <line x1="168" y1="90" x2="326" y2="90" stroke="#0f766e" stroke-opacity=".14"/>
+    <rect x="178" y="96" width="64" height="42" rx="8" fill="#e2efec"/>
+    <image href="assets/avatar-woman.webp" x="178" y="96" width="64" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#haTileL)"/>
+    <rect x="184" y="126" width="24" height="5" rx="2.5" fill="#ffffff" opacity=".75"/>
+    <rect x="250" y="96" width="64" height="42" rx="8" fill="#fbf0da"/>
+    <image href="assets/avatar-shopkeeper.webp" x="250" y="96" width="64" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#haTileR)"/>
+    <rect x="256" y="126" width="24" height="5" rx="2.5" fill="#ffffff" opacity=".8"/>
+    <circle cx="216" cy="152" r="8.5" fill="#ffffff" stroke="#ddd5bf" stroke-width="1.2"/>
+    <rect x="213.8" y="147.5" width="4.4" height="8" rx="2.2" fill="#0f766e"/>
+    <path d="M211.5 153.5 a4.5 4.5 0 0 0 9 0" stroke="#0f766e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <circle cx="247" cy="152" r="8.5" fill="#ffffff" stroke="#ddd5bf" stroke-width="1.2"/>
+    <rect x="240.5" y="148.5" width="9" height="7" rx="1.8" fill="#0f766e"/>
+    <path d="M249.5 151 l5-2.5 v8 l-5-2.5 Z" fill="#0f766e"/>
+    <circle cx="278" cy="152" r="8.5" fill="#ffffff" stroke="#ddd5bf" stroke-width="1.2"/>
+    <circle cx="272" cy="152" r="1.6" fill="#d97706"/>
+    <circle cx="278" cy="152" r="1.6" fill="#d97706"/>
+    <circle cx="284" cy="152" r="1.6" fill="#d97706"/>
+  </g></g></g>
+
+  <!-- chat bubbles (glass UI) -->
+  <g class="ha-layer" data-depth="1.2"><g class="ha-float fast dly">
+    <g class="ha-shadow-sm">
+      <rect x="330" y="44" width="88" height="36" rx="13" fill="url(#haTeal)"/>
+      <path d="M350 79 l1 11 13-11 Z" fill="#0b5952"/>
+      <rect x="343" y="56" width="52" height="6" rx="3" fill="#ffffff" opacity=".92"/>
+      <rect x="343" y="67" width="34" height="6" rx="3" fill="#ffffff" opacity=".55"/>
+    </g>
+    <g class="ha-shadow-sm">
+      <rect x="352" y="94" width="66" height="30" rx="12" fill="#ffffff" fill-opacity=".94" stroke="#e3dcc9"/>
+      <circle class="ha-pulse" cx="368" cy="109" r="3.2" fill="#0f766e"/>
+      <circle class="ha-pulse" style="animation-delay:.35s" cx="381" cy="109" r="3.2" fill="#0f766e"/>
+      <circle class="ha-pulse" style="animation-delay:.7s" cx="394" cy="109" r="3.2" fill="#0f766e"/>
+    </g>
+  </g></g>
+</svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STORY ================= -->
+  <section id="story">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">WHY NOW</span>
+        <h2>地元で採る時代から、<br>「いる場所」と繋がる時代へ</h2>
+        <p>人口減少と地方の過疎化で、若い世代は中核都市へ移り住む流れが続いています。これは誰のせいでもなく、止めようのない変化です。だからこそ、採用の考え方を変える会社から、前に進んでいます。</p>
+      </div>
+      <div class="story-grid">
+        <div class="story-card reveal">
+          <h3>地方と都市の、いまの姿（概念図）</h3>
+          <svg viewBox="0 0 480 300" role="img" aria-label="地方から中核都市へ人が移動する流れを示す概念図">
+            <!-- local town -->
+            <rect x="18" y="70" width="168" height="180" rx="14" fill="#f3ecdd"/>
+            <text x="102" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#5c584c">地方のまち</text>
+            <g fill="#b9b09a">
+              <rect x="42" y="196" width="34" height="38" rx="3"/><rect x="86" y="182" width="28" height="52" rx="3"/>
+              <rect x="124" y="202" width="38" height="32" rx="3"/>
+            </g>
+            <g fill="#8f8772">
+              <circle cx="60" cy="140" r="7"/><circle cx="88" cy="128" r="7"/><circle cx="118" cy="146" r="7"/><circle cx="146" cy="130" r="7"/>
+            </g>
+            <text x="102" y="272" text-anchor="middle" font-size="11" fill="#5c584c">働き手が少しずつ減っていく</text>
+            <!-- city -->
+            <rect x="296" y="46" width="168" height="204" rx="14" fill="#e2efec"/>
+            <text x="380" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5952">中核都市</text>
+            <g fill="#0f766e" opacity=".55">
+              <rect x="316" y="150" width="30" height="84" rx="3"/><rect x="356" y="118" width="34" height="116" rx="3"/>
+              <rect x="400" y="140" width="28" height="94" rx="3"/><rect x="434" y="168" width="20" height="66" rx="3"/>
+            </g>
+            <g fill="#0b5952">
+              <circle cx="330" cy="100" r="6"/><circle cx="356" cy="92" r="6"/><circle cx="382" cy="102" r="6"/>
+              <circle cx="406" cy="90" r="6"/><circle cx="428" cy="104" r="6"/><circle cx="368" cy="80" r="6"/>
+            </g>
+            <text x="380" y="272" text-anchor="middle" font-size="11" fill="#0b5952">働きたい人が集まっている</text>
+            <!-- arrows -->
+            <path d="M196 120 C 232 104, 252 104, 284 116" fill="none" stroke="#d97706" stroke-width="3.4" marker-end="url(#arr)"/>
+            <path d="M196 176 C 232 190, 252 190, 284 180" fill="none" stroke="#d97706" stroke-width="3.4" marker-end="url(#arr)"/>
+            <defs><marker id="arr" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 7 3 0 6Z" fill="#d97706"/></marker></defs>
+            <text x="240" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92580a">人の移動</text>
+          </svg>
+          <p class="fig-note">※ 人の流れを分かりやすく示したイメージ図です（特定の統計数値に基づくものではありません）。</p>
+        </div>
+        <div class="story-text">
+          <div class="story-point reveal">
+            <span class="num">1</span>
+            <div>
+              <h3>求人を出しても、応募が来ない</h3>
+              <p>働き手そのものが地域に少なくなれば、条件を工夫しても採用は難しくなります。「採れない」のは会社の魅力の問題とは限りません。</p>
+            </div>
+          </div>
+          <div class="story-point reveal d1">
+            <span class="num">2</span>
+            <div>
+              <h3>人は都市にいても、仕事は運べる</h3>
+              <p>パソコンとネット環境があれば完結する仕事は、場所を問いません。経理補助、資料作成、SNS運用、データ入力、顧客対応の下支え——切り出せる仕事は、どの会社にもあります。</p>
+            </div>
+          </div>
+          <div class="story-point reveal d2">
+            <span class="num">3</span>
+            <div>
+              <h3>副業を探す人と、ちょうど合う</h3>
+              <p>都市部には「本業の傍ら、リモートで副業をしたい」という人がたくさんいます。小さな仕事からなら、会社にも働く人にも無理がありません。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FLOW ================= -->
+  <section id="flow" class="alt-bg">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">HOW IT WORKS</span>
+        <h2>まずリモートで繋がり、<br>合えば正社員へ</h2>
+        <p>いきなりの雇用は、会社にとっても働く人にとっても大きな決断です。だから順番を変えます。小さな仕事で一緒に働いてみてから、次を決める。それだけです。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-step reveal">
+          <span class="step-no">STEP 1</span>
+          <h3>仕事を切り出して、載せる</h3>
+          <p>「この作業だけ頼みたい」を案件として掲載。会社のURLを入れるだけで、企業情報は自動で下書きされます。</p>
+        </div>
+        <div class="flow-step reveal d1">
+          <span class="step-no">STEP 2</span>
+          <h3>広く募集をかける</h3>
+          <p>掲載した案件は、会員数万人規模のコミュニティ掲示板や Threads・X へ発信し、副業を探す人たちに届けます。</p>
+        </div>
+        <div class="flow-step reveal d2">
+          <span class="step-no">STEP 3</span>
+          <h3>リモートで小さく働く</h3>
+          <p>副業・業務委託のかたちで、無理のない範囲からスタート。応募や連絡は企業へ直接で、当サイトは個人情報を持ちません。</p>
+        </div>
+        <div class="flow-step final reveal d3">
+          <span class="step-no">STEP 4</span>
+          <h3>相性が合えば、正社員へ</h3>
+          <p>一緒に働いた実績があるから、雇用への移行も自然に。地方の会社と都市部の人材が、長く続く関係を育てます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">FEATURES</span>
+        <h2>安心して使える、4つの仕組み</h2>
+      </div>
+      <div class="features">
+        <div class="feature reveal">
+          <span class="icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2.5" fill="#0f766e"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#0f766e" stroke-width="2.2"/><circle cx="12" cy="15" r="1.8" fill="#fff"/></svg>
+          </span>
+          <div>
+            <h3>個人情報は、一切持ちません</h3>
+            <p>このサイトが持つのは案件の情報だけ。応募・連絡は企業と働く人のあいだで直接行われます。あっせんや選考も行わない、情報の掲載と周知に徹した設計です。</p>
+          </div>
+        </div>
+        <div class="feature reveal d1">
+          <span class="icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#0f766e"/><text x="12" y="16.4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="sans-serif">G</text></svg>
+          </span>
+          <div>
+            <h3>登録はGoogleアカウント等で</h3>
+            <p>企業担当者の登録は、Googleアカウントなど普段お使いのアカウント連携のみ。新しいIDやパスワードを覚える必要も、個人情報を預ける必要もありません。</p>
+          </div>
+        </div>
+        <div class="feature reveal d2">
+          <span class="icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="3" fill="#0f766e"/><path d="M7 10h6M7 13.5h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M16.5 6.8 19 9.3l-6.2 6.2-3 .8.8-3Z" fill="#ffd9a0"/></svg>
+          </span>
+          <div>
+            <h3>URLを入れるだけで、企業情報が自動入力</h3>
+            <p>会社のホームページURLを入力すると、公開情報から社名・所在地・事業内容などを読み取り、掲載の下書きを自動で用意します。あとは仕事内容を書く（または既存の募集文を貼る）だけです。</p>
+          </div>
+        </div>
+        <div class="feature reveal d3">
+          <span class="icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 11v3.5L20 19V6L4 10.5Z" fill="#0f766e"/><path d="M7 15.5V19a2 2 0 0 0 4 0v-2.6" stroke="#0f766e" stroke-width="2"/></svg>
+          </span>
+          <div>
+            <h3>会員数<span class="big">万人</span>の掲示板へ発信</h3>
+            <p>掲載案件は、副業を探す会員が数万人集まるMDS（UR-U）の掲示板をはじめ、Threads・Xへ発信して募集をかけます。この到達手段こそが、このサイトの一番の特徴です。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOBS (MOCK) ================= -->
+  <section id="jobs" class="alt-bg">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">EXAMPLE JOBS</span>
+        <h2>案件の例</h2>
+        <p>「こんな仕事の頼み方がある」というイメージです。どれも、リモートで切り出せる小さな仕事から始まります。</p>
+      </div>
+      <div class="jobs">
+        <article class="job reveal">
+          <div class="job-tags"><span class="tag">フルリモート</span><span class="tag amber">副業OK</span><span class="tag">週5〜10時間</span></div>
+          <h3>請求書発行と入金確認のサポート（経理補助）</h3>
+          <p class="meta">業務委託 ／ 月単位の継続依頼 ／ 報酬は企業の提示に準じます</p>
+          <p>月末月初に集中する請求まわりの作業をお願いしたい、という地方の卸売会社からの案件イメージ。会計ソフトへの入力経験がある方に向いています。</p>
+          <span class="company">北海道内の卸売業（掲載イメージ）</span>
+        </article>
+        <article class="job reveal d1">
+          <div class="job-tags"><span class="tag">フルリモート</span><span class="tag amber">未経験応相談</span><span class="tag">週3日〜</span></div>
+          <h3>店舗のInstagram投稿づくり（SNS運用補助）</h3>
+          <p class="meta">業務委託 ／ 写真素材は店舗から提供 ／ 報酬は企業の提示に準じます</p>
+          <p>忙しくて発信まで手が回らない飲食店の、投稿文と画像づくりを担う案件イメージ。地方のお店の魅力を、都市部から発信する仕事です。</p>
+          <span class="company">北海道内の飲食店（掲載イメージ）</span>
+        </article>
+        <article class="job reveal d2">
+          <div class="job-tags"><span class="tag">フルリモート</span><span class="tag amber">副業OK</span><span class="tag">スポット〜継続</span></div>
+          <h3>商品データの入力と一覧表の整備</h3>
+          <p class="meta">業務委託 ／ 納期は相談のうえ設定 ／ 報酬は企業の提示に準じます</p>
+          <p>紙やバラバラのファイルで残っている商品情報を、表計算ソフトに整理していく案件イメージ。コツコツ作業が得意な方に向いています。</p>
+          <span class="company">道外の小売業（掲載イメージ）</span>
+        </article>
+      </div>
+      <p class="mock-note">※ 上記は掲載形式を示すサンプルです。実在の企業の案件ではありません。</p>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section id="cta">
+    <div class="wrap">
+      <div class="two-col">
+        <div class="cta-card cta-company reveal" id="for-company">
+          <h3>企業の方へ<br>「頼みたい仕事」はありませんか</h3>
+          <p>正社員を採る前に、まずは小さな仕事をリモートで頼んでみる。そのための掲載は、驚くほど簡単です。</p>
+          <ul class="steps-mini">
+            <li><span class="dot">1</span>Googleアカウント等で登録（個人情報の預け入れなし）</li>
+            <li><span class="dot">2</span>会社URLを入力 → 企業情報を自動で下書き</li>
+            <li><span class="dot">3</span>仕事内容を書く／既存の募集文を貼って公開</li>
+            <li><span class="dot">4</span>MDS掲示板・Threads・Xへ発信して募集</li>
+          </ul>
+          <a class="btn btn-amber" href="#for-company">案件を載せる（準備中）</a>
+        </div>
+        <div class="cta-card cta-worker reveal d1" id="for-worker">
+          <h3>働きたい方へ<br>副業から、地方と繋がる</h3>
+          <p>住む場所はそのままに、地方の会社のお手伝いをリモートで。小さく始めて、相性が合えば正社員への道も開けます。</p>
+          <ul class="steps-mini">
+            <li><span class="dot">1</span>案件はこのサイトと、MDS掲示板・Threads・Xで発信されます</li>
+            <li><span class="dot">2</span>気になる案件があれば、企業へ直接連絡（当サイトへの登録は不要です）</li>
+            <li><span class="dot">3</span>副業・業務委託で無理なくスタート</li>
+            <li><span class="dot">4</span>継続の中で、正社員雇用の相談も可能に</li>
+          </ul>
+          <a class="btn btn-ghost" href="#jobs">案件の例を見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LINKS ================= -->
+  <section id="links" class="alt-bg">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">PARTNERS</span>
+        <h2>つながる、2つの場所</h2>
+        <p>人手不足の解決は、人の手だけが答えではありません。自動化と、実績の見える化と合わせて、会社の次の一手を支えます。</p>
+      </div>
+      <div class="link-cards">
+        <a class="link-card reveal" href="https://aisupports.cc" target="_blank" rel="noopener">
+          <span class="ext">AISUPPORTS.CC ↗</span>
+          <h3>人が採れるまでの間は、自動化で</h3>
+          <p>問い合わせ対応や定型業務をAIで自動化する支援（AISupports）。人が足りない期間の業務を軽くしながら、リモート人材との繋がりを育てます。</p>
+        </a>
+        <a class="link-card reveal d1" href="https://jisseki.io" target="_blank" rel="noopener">
+          <span class="ext">JISSEKI.IO ↗</span>
+          <h3>解決の実績が、見える場所</h3>
+          <p>企業が確認した「解決実績」が集まるプラットフォーム、JISSEKI。ここでの案件も課題として掲載し、解決の輪を広げていきます。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="7" r="3.2" fill="#fff"/><circle cx="17" cy="17" r="3.2" fill="#ffd9a0"/><path d="M9.5 9.5 14.5 14.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="logo-name">リモートワーク支援<small>REMOTE.AISUPPORTS.CC</small></span>
+      </a>
+      <nav>
+        <a href="#story">なぜ今なのか</a>
+        <a href="#flow">つながり方</a>
+        <a href="#features">安心の仕組み</a>
+        <a href="#jobs">案件の例</a>
+      </nav>
+      <nav>
+        <a href="https://aisupports.cc" target="_blank" rel="noopener">AISupports（自動化支援）</a>
+        <a href="https://jisseki.io" target="_blank" rel="noopener">JISSEKI（実績プラットフォーム）</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>このサイトは個人情報を保持しません。応募・連絡は各企業へ直接お願いいたします。</span>
+      <span>© AISupports</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// スクロール連動でふわりと出現させる
+(function(){
+  var els = document.querySelectorAll('.reveal:not(.visible)');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('visible'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+<script>
+// ヒーローイラストの軽量マウスパララックス（動きを減らす設定・タッチ操作では無効）
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!window.matchMedia('(pointer: fine)').matches) return;
+  var hero = document.querySelector('.hero');
+  var layers = document.querySelectorAll('.hero-art [data-depth]');
+  if(!hero || !layers.length) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+  function render(){
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    layers.forEach(function(el){
+      var d = parseFloat(el.getAttribute('data-depth')) || 0;
+      el.style.transform = 'translate(' + (cx * d * 11).toFixed(2) + 'px,' + (cy * d * 8).toFixed(2) + 'px)';
+    });
+    if(Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001){ requestAnimationFrame(render); }
+    else { running = false; }
+  }
+  function kick(){ if(!running){ running = true; requestAnimationFrame(render); } }
+  hero.addEventListener('mousemove', function(e){
+    var r = hero.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    kick();
+  });
+  hero.addEventListener('mouseleave', function(){ tx = 0; ty = 0; kick(); });
+})();
+</script>
+</body>
+</html>
