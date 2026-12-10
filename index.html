@@ -1,777 +1,1989 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- ============================================================
-     サイト名は未定（2026-12-09 ユーザー決定：remote.aisupports.cc で先行開始）。
-     正式名称が決まったら、このページ内の表示名を
-     一括置換してください（タイトル・ロゴ・見出し・フッター）。
-     ============================================================ -->
-<title>地方の人材不足を、リモートワークで解決する｜remote.aisupports.cc</title>
-<meta name="description" content="地方企業の人手不足を、リモートワークで解決する情報サイト。いきなり正社員募集ではなく、まずリモートで小さく繋がり、相性が合えば正社員へ。個人情報は一切持ちません。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --cream:#faf6ee;
-  --cream-2:#f3ecdd;
-  --ink:#2b2b26;
-  --ink-soft:#5c584c;
-  --teal:#0f766e;
-  --teal-dark:#0b5952;
-  --teal-soft:#e2efec;
-  --amber:#d97706;
-  --amber-soft:#fbf0da;
-  --line:#e3dcc9;
-  --card:#fffdf8;
-  --radius:18px;
-  --shadow:0 10px 30px rgba(60,50,20,.08);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:"Noto Sans JP",sans-serif;
-  background:var(--cream);
-  color:var(--ink);
-  line-height:1.85;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-h1,h2,h3,.mincho{font-family:"Zen Old Mincho",serif}
-img,svg{max-width:100%;display:block}
-a{color:var(--teal-dark)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北海道特化・現場とつながるリモート採用 | [サービス名]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Design Tokens & Base Reset
+       ========================================================================== */
+    :root {
+      --bg-washi: #F6F5F0;
+      --bg-panel: rgba(242, 240, 233, 0.72);
+      --bg-card: rgba(246, 245, 240, 0.92);
+      --ink-sumi: #1A1A18;
+      --ink-muted: #6A6862;
+      --ink-faint: rgba(26, 26, 24, 0.42);
+      --accent-shu: #C83E25;
+      --accent-shu-soft: rgba(200, 62, 37, 0.08);
+      --accent-shu-border: rgba(200, 62, 37, 0.35);
+      --hairline: rgba(26, 26, 24, 0.12);
+      --hairline-strong: rgba(26, 26, 24, 0.22);
 
-/* ---------- header ---------- */
-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(250,246,238,.9);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.header-in{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.logo-mark{
-  width:38px;height:38px;border-radius:11px;flex:none;
-  background:linear-gradient(135deg,var(--teal),var(--teal-dark));
-  display:flex;align-items:center;justify-content:center;
-}
-.logo-name{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:1.3rem;letter-spacing:.04em}
-.logo-name small{font-size:.62rem;font-family:"Noto Sans JP",sans-serif;font-weight:500;color:var(--ink-soft);display:block;letter-spacing:.14em;line-height:1.2}
-nav.main-nav{display:flex;gap:26px;align-items:center}
-nav.main-nav a{text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:500}
-nav.main-nav a:hover{color:var(--teal)}
-.btn{
-  display:inline-block;text-decoration:none;font-weight:700;
-  padding:12px 26px;border-radius:999px;font-size:.95rem;
-  transition:transform .2s ease, box-shadow .2s ease;
-}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.28)}
-.btn-amber{background:var(--amber);color:#fff;box-shadow:0 8px 20px rgba(217,119,6,.28)}
-.btn-ghost{background:transparent;color:var(--teal-dark);border:2px solid var(--teal)}
-.btn-small{padding:9px 20px;font-size:.85rem}
-@media(max-width:760px){nav.main-nav a:not(.btn){display:none}}
+      --font-serif: 'Shippori Mincho', Georgia, serif;
+      --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
 
-/* ---------- hero ---------- */
-.hero{position:relative;padding:84px 0 70px;overflow:hidden}
-.hero::before{
-  content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(560px 300px at 85% 8%, rgba(217,119,6,.13), transparent 60%),
-    radial-gradient(640px 380px at 8% 90%, rgba(15,118,110,.12), transparent 60%);
-  pointer-events:none;
-}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative}
-@media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
-.hero-eyebrow{
-  display:inline-block;background:var(--amber-soft);color:#92580a;
-  font-size:.8rem;font-weight:700;letter-spacing:.08em;
-  padding:6px 14px;border-radius:999px;margin-bottom:22px;
-}
-.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:900;line-height:1.45;letter-spacing:.02em}
-.hero h1 .hl{color:var(--teal);position:relative;white-space:nowrap}
-.hero h1 .hl::after{
-  content:"";position:absolute;left:0;right:0;bottom:.08em;height:.32em;
-  background:rgba(217,119,6,.35);z-index:-1;border-radius:3px;
-}
-.hero-lead{margin:26px 0 32px;color:var(--ink-soft);font-size:1.02rem}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-note{margin-top:18px;font-size:.82rem;color:var(--ink-soft)}
-.hero-art{
-  background:linear-gradient(165deg,#fffdf8 0%,#f8f1e1 100%);border:1px solid var(--line);border-radius:24px;
-  box-shadow:var(--shadow);padding:18px;
-}
-/* hero illustration: fine line art + glass UI */
-.ha-shadow{filter:drop-shadow(0 12px 16px rgba(60,50,20,.12))}
-.ha-shadow-sm{filter:drop-shadow(0 7px 12px rgba(60,50,20,.10))}
-.ha-layer{will-change:transform}
-.ha-float{transform-box:fill-box;transform-origin:center;animation:haFloat 6s ease-in-out infinite}
-.ha-float.slow{animation-duration:7.6s}
-.ha-float.fast{animation-duration:4.6s}
-.ha-float.dly{animation-delay:1.3s}
-.ha-float.dly2{animation-delay:2.4s}
-@keyframes haFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.ha-flow{stroke-dasharray:.1 9.9;animation:haDash 3.2s linear infinite}
-.ha-flow.slow{animation-duration:4.6s}
-@keyframes haDash{to{stroke-dashoffset:-40}}
-.ha-pulse{transform-box:fill-box;transform-origin:center;animation:haPulse 2.4s ease-in-out infinite}
-@keyframes haPulse{0%,100%{opacity:1}50%{opacity:.3}}
-.ha-halo{transform-box:fill-box;transform-origin:center;animation:haHalo 3.4s ease-in-out infinite}
-@keyframes haHalo{0%,100%{opacity:.10;transform:scale(1)}50%{opacity:.22;transform:scale(1.3)}}
-@media(prefers-reduced-motion:reduce){
-  .ha-float,.ha-flow,.ha-pulse,.ha-halo{animation:none}
-}
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* ---------- sections ---------- */
-section{padding:78px 0}
-.sec-head{text-align:center;max-width:720px;margin:0 auto 48px}
-.sec-tag{
-  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.22em;
-  color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:4px 16px;margin-bottom:18px;
-}
-.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:900;line-height:1.5}
-.sec-head p{margin-top:16px;color:var(--ink-soft)}
-.alt-bg{background:var(--cream-2)}
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-/* ---------- story ---------- */
-.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:stretch}
-@media(max-width:880px){.story-grid{grid-template-columns:1fr}}
-.story-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px}
-.story-card h3{font-size:1.15rem;font-weight:700;margin-bottom:10px}
-.story-card p{color:var(--ink-soft);font-size:.95rem}
-.fig-note{font-size:.75rem;color:var(--ink-soft);text-align:right;margin-top:10px}
-.story-text{display:flex;flex-direction:column;gap:22px;justify-content:center}
-.story-point{display:flex;gap:16px}
-.story-point .num{
-  flex:none;width:44px;height:44px;border-radius:50%;
-  background:var(--teal-soft);color:var(--teal-dark);
-  font-family:"Zen Old Mincho",serif;font-weight:900;font-size:1.15rem;
-  display:flex;align-items:center;justify-content:center;
-}
-.story-point h3{font-size:1.08rem;margin-bottom:4px}
-.story-point p{color:var(--ink-soft);font-size:.94rem}
+    body {
+      background-color: var(--bg-washi);
+      color: var(--ink-sumi);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-/* ---------- flow ---------- */
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:stretch}
-@media(max-width:880px){.flow{grid-template-columns:1fr;gap:14px}}
-.flow-step{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:28px 22px;position:relative;box-shadow:var(--shadow);
-}
-.flow-step + .flow-step{margin-left:26px}
-@media(max-width:880px){.flow-step + .flow-step{margin-left:0}}
-.flow-step + .flow-step::before{
-  content:"";position:absolute;left:-21px;top:50%;transform:translateY(-50%);
-  border-left:12px solid var(--amber);border-top:8px solid transparent;border-bottom:8px solid transparent;
-}
-@media(max-width:880px){.flow-step + .flow-step::before{left:50%;top:-16px;transform:translateX(-50%) rotate(90deg)}}
-.flow-step .step-no{font-size:.72rem;font-weight:700;letter-spacing:.2em;color:var(--amber)}
-.flow-step h3{font-size:1.12rem;margin:8px 0 8px;line-height:1.5}
-.flow-step p{font-size:.9rem;color:var(--ink-soft)}
-.flow-step.final{background:linear-gradient(150deg,var(--teal),var(--teal-dark));border-color:var(--teal-dark)}
-.flow-step.final h3,.flow-step.final p{color:#fff}
-.flow-step.final .step-no{color:#ffd9a0}
+    /* Subtle Washi Paper SVG Noise Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
-/* ---------- features ---------- */
-.features{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-@media(max-width:760px){.features{grid-template-columns:1fr}}
-.feature{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:30px;box-shadow:var(--shadow);display:flex;gap:18px;
-}
-.feature .icon{
-  flex:none;width:54px;height:54px;border-radius:15px;
-  background:var(--teal-soft);display:flex;align-items:center;justify-content:center;
-}
-.feature h3{font-size:1.08rem;margin-bottom:6px}
-.feature p{font-size:.92rem;color:var(--ink-soft)}
-.feature .big{font-family:"Zen Old Mincho",serif;font-weight:900;color:var(--teal-dark)}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-/* ---------- jobs ---------- */
-.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-@media(max-width:880px){.jobs{grid-template-columns:1fr}}
-.job{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
-  transition:transform .2s ease;
-}
-.job:hover{transform:translateY(-4px)}
-.job-tags{display:flex;gap:8px;flex-wrap:wrap}
-.tag{font-size:.72rem;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark)}
-.tag.amber{background:var(--amber-soft);color:#92580a}
-.job h3{font-size:1.08rem;line-height:1.55}
-.job .meta{font-size:.85rem;color:var(--ink-soft)}
-.job p{font-size:.9rem;color:var(--ink-soft);flex:1}
-.job .company{font-size:.82rem;font-weight:700;color:var(--ink)}
-.mock-note{text-align:center;font-size:.8rem;color:var(--ink-soft);margin-top:20px}
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+    }
 
-/* ---------- two-col CTA ---------- */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:760px){.two-col{grid-template-columns:1fr}}
-.cta-card{border-radius:24px;padding:38px;box-shadow:var(--shadow)}
-.cta-card h3{font-size:1.45rem;font-weight:900;line-height:1.5;margin-bottom:14px}
-.cta-card p{font-size:.94rem;margin-bottom:22px}
-.cta-company{background:linear-gradient(150deg,var(--teal),var(--teal-dark));color:#fff}
-.cta-company p{color:#dff0ec}
-.cta-worker{background:var(--card);border:1px solid var(--line)}
-.cta-worker p{color:var(--ink-soft)}
-.steps-mini{list-style:none;margin:0 0 24px;display:flex;flex-direction:column;gap:10px;font-size:.92rem}
-.steps-mini li{display:flex;gap:10px;align-items:flex-start}
-.steps-mini .dot{
-  flex:none;width:24px;height:24px;border-radius:50%;margin-top:3px;
-  background:rgba(255,255,255,.22);color:#fff;font-size:.75rem;font-weight:700;
-  display:flex;align-items:center;justify-content:center;
-}
-.cta-worker .steps-mini .dot{background:var(--amber-soft);color:#92580a}
+    /* ==========================================================================
+       Layout Container
+       ========================================================================== */
+    .page-shell {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 56px);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
 
-/* ---------- link section ---------- */
-.link-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:760px){.link-cards{grid-template-columns:1fr}}
-.link-card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:30px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);
-  display:block;transition:transform .2s ease;
-}
-.link-card:hover{transform:translateY(-4px)}
-.link-card .ext{font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--amber)}
-.link-card h3{font-size:1.25rem;margin:8px 0}
-.link-card p{font-size:.92rem;color:var(--ink-soft)}
+    /* ==========================================================================
+       Header
+       ========================================================================== */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0 20px;
+      border-bottom: 1px solid var(--hairline);
+      gap: 24px;
+    }
 
-/* ---------- footer ---------- */
-footer{background:#26241d;color:#cfc9b8;padding:56px 0 36px;margin-top:0}
-footer .logo-name{color:#f5efdf}
-footer .logo-name small{color:#a49d88}
-.footer-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:36px}
-footer nav{display:flex;flex-direction:column;gap:8px}
-footer nav a{color:#cfc9b8;text-decoration:none;font-size:.9rem}
-footer nav a:hover{color:#fff}
-.footer-bottom{border-top:1px solid #3d3a30;padding-top:22px;font-size:.78rem;color:#a49d88;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
 
-/* ---------- reveal animation ---------- */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visible{opacity:1;transform:none}
-.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.floaty{animation:floaty 5s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
-  .floaty{animation:none}
-  html{scroll-behavior:auto}
-}
-</style>
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-shu);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.5vw, 32px);
+      font-size: 13px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .site-nav a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .site-nav a:hover {
+      color: var(--ink-sumi);
+    }
+
+    .site-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink-sumi);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.25s ease;
+    }
+
+    .site-nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* ==========================================================================
+       Main 2-Column Editorial Hero
+       ========================================================================== */
+    .hero-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+      gap: clamp(32px, 4.5vw, 68px);
+      align-items: center;
+      padding: clamp(32px, 4.5vh, 56px) 0;
+    }
+
+    /* --- Left Column --- */
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 22px;
+    }
+
+    .tagline-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--accent-shu);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(32px, 3.7vw, 54px);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--ink-sumi);
+      margin-bottom: 22px;
+    }
+
+    .hero-headline .accent-word {
+      color: var(--accent-shu);
+    }
+
+    .hero-subcopy {
+      font-size: clamp(14.5px, 1.15vw, 16px);
+      color: var(--ink-sumi);
+      line-height: 1.85;
+      letter-spacing: 0.03em;
+      margin-bottom: 28px;
+      max-width: 34em;
+      text-wrap: pretty;
+    }
+
+    /* Core Principles List */
+    .principles-list {
+      width: 100%;
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 32px;
+    }
+
+    .principles-item {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .principles-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-shu);
+      padding-top: 3px;
+    }
+
+    .principles-item strong {
+      color: var(--ink-sumi);
+      font-weight: 500;
+    }
+
+    /* CTA Row */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px 28px;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background-color: var(--ink-sumi);
+      color: var(--bg-washi);
+      padding: 15px 26px;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      border-radius: 3px;
+      transition: background-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #2E2E2A;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary .arrow {
+      transition: transform 0.22s ease;
+    }
+
+    .btn-primary:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--ink-sumi);
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--ink-sumi);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      color: var(--accent-shu);
+      border-color: var(--accent-shu);
+    }
+
+    /* Privacy Note */
+    .privacy-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .privacy-note svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       Right Column: Interactive Hokkaido Artwork Panel
+       ========================================================================== */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    /* Top Control Bar */
+    .artwork-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .city-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .city-pill {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 3px;
+      border: 1px solid var(--hairline);
+      color: var(--ink-muted);
+      background-color: transparent;
+      transition: all 0.22s ease;
+    }
+
+    .city-pill:hover {
+      color: var(--ink-sumi);
+      border-color: var(--hairline-strong);
+    }
+
+    .city-pill.is-active {
+      color: var(--bg-washi);
+      background-color: var(--ink-sumi);
+      border-color: var(--ink-sumi);
+    }
+
+    .playback-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      padding: 6px 10px;
+      border-radius: 3px;
+      border: 1px solid var(--hairline);
+      color: var(--ink-muted);
+      background-color: var(--bg-card);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--hairline-strong);
+      color: var(--ink-sumi);
+    }
+
+    .ctrl-btn.is-on {
+      color: var(--accent-shu);
+      border-color: var(--accent-shu-border);
+      background-color: var(--accent-shu-soft);
+    }
+
+    /* Artwork Frame */
+    .artwork-frame {
+      width: 100%;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background-color: var(--bg-panel);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Editorial Challenge & Proposal Card (Strictly above Canvas) */
+    .challenge-card {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--hairline);
+      padding: 14px 18px 15px;
+    }
+
+    .challenge-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .meta-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pulse-dot {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-shu);
+      flex-shrink: 0;
+    }
+
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-shu);
+      opacity: 0.5;
+      animation: softPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes softPing {
+      0% { transform: scale(0.8); opacity: 0.7; }
+      80%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .meta-coords {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .meta-step {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+
+    .tour-track {
+      width: 76px;
+      height: 2px;
+      background-color: var(--hairline);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .tour-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-shu);
+      transition: width 0.12s linear;
+    }
+
+    .challenge-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: opacity 0.24s ease;
+    }
+
+    .challenge-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .badge-challenge,
+    .badge-proposal {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .badge-challenge {
+      color: var(--ink-muted);
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-washi);
+    }
+
+    .badge-proposal {
+      color: var(--accent-shu);
+      border: 1px solid var(--accent-shu-border);
+      background-color: var(--accent-shu-soft);
+    }
+
+    .text-challenge {
+      color: var(--ink-muted);
+    }
+
+    .text-proposal {
+      color: var(--ink-sumi);
+      font-weight: 500;
+    }
+
+    /* Canvas Container */
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9.8;
+      cursor: crosshair;
+      overflow: hidden;
+    }
+
+    #hokkaidoCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Bottom Phase Strip */
+    .phase-strip {
+      border-top: 1px solid var(--hairline);
+      background-color: var(--bg-card);
+      padding: 12px 16px 14px;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .phase-btn {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 4px 2px;
+      transition: opacity 0.2s ease;
+    }
+
+    .phase-btn-head {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .phase-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-faint);
+      transition: color 0.2s ease;
+    }
+
+    .phase-title {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .phase-btn.is-active .phase-num {
+      color: var(--accent-shu);
+    }
+
+    .phase-btn.is-active .phase-title {
+      color: var(--ink-sumi);
+    }
+
+    .phase-bar-track {
+      width: 100%;
+      height: 2px;
+      background-color: var(--hairline);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .phase-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-shu);
+    }
+
+    .phase-caption {
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+      min-height: 1.6em;
+      transition: opacity 0.24s ease;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0 24px;
+      border-top: 1px solid var(--hairline);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-left {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+
+    .footer-right {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--ink-sumi);
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================================================
+       Toast Notification (Non-blocking UI feedback for CTAs)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: var(--ink-sumi);
+      color: var(--bg-washi);
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      padding: 11px 20px;
+      border-radius: 3px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(26, 26, 24, 0.16);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 32px 0 44px;
+      }
+      .site-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .challenge-card {
+        padding: 12px 14px;
+      }
+      .phase-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 14px;
+      }
+      .canvas-stage {
+        aspect-ratio: 4 / 3;
+      }
+      .tour-track {
+        width: 52px;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap header-in">
-    <a class="logo" href="#top" aria-label="トップへ">
-      <span class="logo-mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="7" r="3.2" fill="#fff"/><circle cx="17" cy="17" r="3.2" fill="#ffd9a0"/><path d="M9.5 9.5 14.5 14.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
-      </span>
-      <span class="logo-name">リモートワーク支援<small>REMOTE.AISUPPORTS.CC</small></span>
-    </a>
-    <nav class="main-nav">
-      <a href="#story">なぜ今なのか</a>
-      <a href="#flow">つながり方</a>
-      <a href="#jobs">案件の例</a>
-      <a href="#for-worker">働きたい方へ</a>
-      <a class="btn btn-primary btn-small" href="#for-company">企業さまへ</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-
-  <!-- ================= HERO ================= -->
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div class="reveal visible">
-        <span class="hero-eyebrow">地方企業 × 都市部の人材 をつなぐ場所</span>
-        <h1>人材不足を、<br><span class="hl">小さく</span>解決する。</h1>
-        <p class="hero-lead">
-          いきなり正社員を募集しなくて大丈夫です。まずはリモートで小さな仕事から繋がり、
-          お互いの相性が合えば、正社員雇用へ。その一歩目を、ここから。
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#for-company">案件を載せる（企業さま）</a>
-          <a class="btn btn-ghost" href="#jobs">案件の例を見る</a>
-        </div>
-        <p class="hero-note">※ このサイトは個人情報を持ちません。応募・連絡は企業へ直接どうぞ。</p>
-      </div>
-      <div class="hero-art reveal visible d1" aria-hidden="true">
-        <svg viewBox="0 0 480 360" role="img" aria-label="地方のお店と都市部の自宅で働く人が、ビデオ会議やチャットでつながるイラスト">
-  <defs>
-    <linearGradient id="haTeal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#14a08f"/><stop offset="1" stop-color="#0b5952"/>
-    </linearGradient>
-    <linearGradient id="haAmber" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#e8930c"/><stop offset="1" stop-color="#d97706"/>
-    </linearGradient>
-    <linearGradient id="haGlass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".94"/><stop offset="1" stop-color="#ffffff" stop-opacity=".62"/>
-    </linearGradient>
-    <radialGradient id="haGlowTeal" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#0f766e" stop-opacity=".15"/><stop offset="1" stop-color="#0f766e" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="haGlowAmber" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#d97706" stop-opacity=".14"/><stop offset="1" stop-color="#d97706" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="haDots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2.5" cy="2.5" r="1.5" fill="#0f766e" opacity=".10"/>
-    </pattern>
-    <clipPath id="haAvClip"><circle cx="218" cy="273" r="13"/></clipPath>
-    <clipPath id="haTileL"><rect x="178" y="96" width="64" height="42" rx="8"/></clipPath>
-    <clipPath id="haTileR"><rect x="250" y="96" width="64" height="42" rx="8"/></clipPath>
-    <clipPath id="haWinClip"><rect x="346" y="230" width="44" height="38" rx="6"/></clipPath>
-  </defs>
-
-  <!-- background: dot grid + soft glows -->
-  <rect x="0" y="0" width="480" height="360" fill="url(#haDots)"/>
-  <g class="ha-layer" data-depth="0.15">
-    <ellipse cx="100" cy="88" rx="165" ry="118" fill="url(#haGlowTeal)"/>
-    <ellipse cx="398" cy="282" rx="175" ry="122" fill="url(#haGlowAmber)"/>
-  </g>
-
-  <!-- ground -->
-  <ellipse cx="103" cy="313" rx="88" ry="6" fill="#3c3214" opacity=".05"/>
-  <ellipse cx="386" cy="313" rx="90" ry="6" fill="#3c3214" opacity=".05"/>
-  <line x1="22" y1="313" x2="458" y2="313" stroke="#e3dcc9" stroke-width="2" stroke-linecap="round"/>
-
-  <!-- flowing connection lines -->
-  <g fill="none" stroke-linecap="round">
-    <path class="ha-flow slow" d="M124 146 C 190 16, 298 16, 378 156" stroke="#0f766e" stroke-width="2.4" opacity=".45"/>
-    <path class="ha-flow" d="M160 210 C 176 194, 184 182, 190 168" stroke="#d97706" stroke-width="2.2" opacity=".6"/>
-    <path class="ha-flow" d="M296 168 C 306 186, 322 198, 334 208" stroke="#0f766e" stroke-width="2.2" opacity=".55"/>
-  </g>
-  <circle class="ha-halo" cx="124" cy="146" r="9" fill="#0f766e"/>
-  <circle class="ha-halo" cx="378" cy="156" r="9" fill="#d97706" style="animation-delay:1.2s"/>
-  <circle cx="124" cy="146" r="4.5" fill="#fffdf8" stroke="#0f766e" stroke-width="2"/>
-  <circle cx="378" cy="156" r="4.5" fill="#fffdf8" stroke="#d97706" stroke-width="2"/>
-
-  <!-- sparkles -->
-  <g fill="none" stroke-linecap="round">
-    <path class="ha-float fast" d="M54 78 v14 M47 85 h14" stroke="#d97706" stroke-width="2" opacity=".5"/>
-    <path class="ha-float fast dly2" d="M440 130 v11 M434.5 135.5 h11" stroke="#0f766e" stroke-width="2" opacity=".45"/>
-  </g>
-  <circle class="ha-float fast dly" cx="232" cy="30" r="3" fill="#0f766e" opacity=".28"/>
-  <circle class="ha-float fast" cx="24" cy="150" r="2.6" fill="#d97706" opacity=".35"/>
-  <circle class="ha-float fast dly2" cx="458" cy="262" r="3" fill="#0f766e" opacity=".25"/>
-
-  <!-- left: local shop (line art) -->
-  <g class="ha-layer" data-depth="0.35"><g class="ha-float slow"><g class="ha-shadow-sm">
-    <rect x="44" y="196" width="118" height="116" rx="10" fill="#fffdf8" stroke="#0b5952" stroke-width="1.6"/>
-    <path d="M34 202 L103 156 L172 202" fill="#0f766e" fill-opacity=".07" stroke="#0b5952" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    <rect x="134" y="150" width="11" height="28" rx="2" fill="#fffdf8" stroke="#0b5952" stroke-width="1.4"/>
-    <rect x="50" y="208" width="106" height="15" rx="7.5" fill="url(#haAmber)"/>
-    <g stroke="#ffffff" stroke-width="3" opacity=".22">
-      <line x1="67" y1="209" x2="67" y2="222"/><line x1="84" y1="209" x2="84" y2="222"/><line x1="101" y1="209" x2="101" y2="222"/><line x1="118" y1="209" x2="118" y2="222"/><line x1="135" y1="209" x2="135" y2="222"/>
-    </g>
-    <rect x="56" y="238" width="24" height="26" rx="4" fill="#e2efec" stroke="#0f766e" stroke-width="1.1"/>
-    <line x1="68" y1="238" x2="68" y2="264" stroke="#0f766e" stroke-width="1" opacity=".5"/>
-    <line x1="56" y1="251" x2="80" y2="251" stroke="#0f766e" stroke-width="1" opacity=".5"/>
-    <rect x="126" y="238" width="24" height="26" rx="4" fill="#e2efec" stroke="#0f766e" stroke-width="1.1"/>
-    <line x1="138" y1="238" x2="138" y2="264" stroke="#0f766e" stroke-width="1" opacity=".5"/>
-    <line x1="126" y1="251" x2="150" y2="251" stroke="#0f766e" stroke-width="1" opacity=".5"/>
-    <rect x="90" y="250" width="26" height="62" rx="4" fill="#0f766e"/>
-    <circle cx="110" cy="282" r="2.2" fill="#ffd9a0"/>
-    <rect x="84" y="310" width="38" height="5" rx="2.5" fill="#e3dcc9"/>
-    <path d="M57 300 h14 l-2.5 12 h-9 Z" fill="#d97706" opacity=".85"/>
-    <path d="M64 300 c-6-8-12-9-15-8 M64 300 c0-10 4-14 8-16 M64 300 c6-7 12-8 14-7" stroke="#0f766e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    <rect x="56" y="322" width="94" height="19" rx="9.5" fill="#ffffff" fill-opacity=".92" stroke="#e3dcc9"/>
-    <text x="103" y="335.5" text-anchor="middle" font-size="10" font-weight="700" fill="#5c584c" font-family="'Noto Sans JP',sans-serif">地方のお店</text>
-  </g></g></g>
-
-  <!-- right: remote worker's home (line art) -->
-  <g class="ha-layer" data-depth="0.35"><g class="ha-float slow dly"><g class="ha-shadow-sm">
-    <rect x="328" y="212" width="116" height="100" rx="8" fill="#fffdf8" stroke="#0b5952" stroke-width="1.6"/>
-    <path d="M316 216 L386 166 L456 216" fill="#d97706" fill-opacity=".10" stroke="#d97706" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    <rect x="419" y="174" width="11" height="26" rx="2" fill="#fffdf8" stroke="#d97706" stroke-width="1.4"/>
-    <circle cx="386" cy="197" r="7" fill="#fffdf8" stroke="#d97706" stroke-width="1.3"/>
-    <rect x="346" y="230" width="44" height="38" rx="6" fill="#fbf0da"/>
-    <image href="assets/scene-desk.webp" x="346" y="230" width="44" height="38" preserveAspectRatio="xMidYMid slice" clip-path="url(#haWinClip)"/>
-    <rect x="346" y="230" width="44" height="38" rx="6" fill="none" stroke="#e3dcc9"/>
-    <rect x="404" y="256" width="24" height="56" rx="4" fill="#e2efec" stroke="#0f766e" stroke-width="1.1"/>
-    <circle cx="410" cy="285" r="2" fill="#0f766e"/>
-    <path d="M392 300 h12 l-2 12 h-8 Z" fill="#0f766e" opacity=".8"/>
-    <path d="M398 300 c-5-7-10-8-13-7 M398 300 c1-9 5-12 9-14 M398 300 c5-6 10-7 12-6" stroke="#0f766e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    <rect x="339" y="322" width="94" height="19" rx="9.5" fill="#ffffff" fill-opacity=".92" stroke="#e3dcc9"/>
-    <text x="386" y="335.5" text-anchor="middle" font-size="10" font-weight="700" fill="#5c584c" font-family="'Noto Sans JP',sans-serif">都市部の自宅</text>
-  </g></g></g>
-
-  <!-- profile card (glass UI) -->
-  <g class="ha-layer" data-depth="1"><g class="ha-float dly2"><g class="ha-shadow">
-    <rect x="192" y="246" width="124" height="54" rx="13" fill="url(#haGlass)" stroke="#0f766e" stroke-opacity=".3"/>
-    <circle cx="218" cy="273" r="13" fill="#fbf0da"/>
-    <image href="assets/avatar-woman.webp" x="205" y="260" width="26" height="26" preserveAspectRatio="xMidYMid slice" clip-path="url(#haAvClip)"/>
-    <circle cx="218" cy="273" r="13" fill="none" stroke="#d97706" stroke-width="1.3"/>
-    <circle cx="229" cy="284" r="6" fill="#0f766e" stroke="#fffdf8" stroke-width="1.6"/>
-    <path d="M226.2 284.2 l2 2 3.8-4" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="240" y="257" width="56" height="7" rx="3.5" fill="#ded6c2"/>
-    <rect x="240" y="269" width="40" height="6" rx="3" fill="#eae2cd"/>
-    <rect x="240" y="282" width="48" height="12" rx="6" fill="#e2efec"/>
-    <text x="264" y="291" text-anchor="middle" font-size="8" font-weight="700" fill="#0b5952" font-family="'Noto Sans JP',sans-serif">リモート勤務</text>
-  </g></g></g>
-
-  <!-- video call window (glass UI) -->
-  <g class="ha-layer" data-depth="0.8"><g class="ha-float"><g class="ha-shadow">
-    <rect x="168" y="60" width="158" height="104" rx="14" fill="url(#haGlass)" stroke="#0f766e" stroke-opacity=".35" stroke-width="1.2"/>
-    <circle cx="184" cy="76" r="3" fill="#ddd5bf"/>
-    <circle cx="196" cy="76" r="3" fill="#ddd5bf"/>
-    <circle cx="208" cy="76" r="3" fill="#ddd5bf"/>
-    <rect x="270" y="68" width="48" height="16" rx="8" fill="#e2efec"/>
-    <circle class="ha-pulse" cx="280" cy="76" r="3.4" fill="#0f766e"/>
-    <text x="287" y="79.5" font-size="8.5" font-weight="700" fill="#0b5952" font-family="'Noto Sans JP',sans-serif">会議中</text>
-    <line x1="168" y1="90" x2="326" y2="90" stroke="#0f766e" stroke-opacity=".14"/>
-    <rect x="178" y="96" width="64" height="42" rx="8" fill="#e2efec"/>
-    <image href="assets/avatar-woman.webp" x="178" y="96" width="64" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#haTileL)"/>
-    <rect x="184" y="126" width="24" height="5" rx="2.5" fill="#ffffff" opacity=".75"/>
-    <rect x="250" y="96" width="64" height="42" rx="8" fill="#fbf0da"/>
-    <image href="assets/avatar-shopkeeper.webp" x="250" y="96" width="64" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#haTileR)"/>
-    <rect x="256" y="126" width="24" height="5" rx="2.5" fill="#ffffff" opacity=".8"/>
-    <circle cx="216" cy="152" r="8.5" fill="#ffffff" stroke="#ddd5bf" stroke-width="1.2"/>
-    <rect x="213.8" y="147.5" width="4.4" height="8" rx="2.2" fill="#0f766e"/>
-    <path d="M211.5 153.5 a4.5 4.5 0 0 0 9 0" stroke="#0f766e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-    <circle cx="247" cy="152" r="8.5" fill="#ffffff" stroke="#ddd5bf" stroke-width="1.2"/>
-    <rect x="240.5" y="148.5" width="9" height="7" rx="1.8" fill="#0f766e"/>
-    <path d="M249.5 151 l5-2.5 v8 l-5-2.5 Z" fill="#0f766e"/>
-    <circle cx="278" cy="152" r="8.5" fill="#ffffff" stroke="#ddd5bf" stroke-width="1.2"/>
-    <circle cx="272" cy="152" r="1.6" fill="#d97706"/>
-    <circle cx="278" cy="152" r="1.6" fill="#d97706"/>
-    <circle cx="284" cy="152" r="1.6" fill="#d97706"/>
-  </g></g></g>
-
-  <!-- chat bubbles (glass UI) -->
-  <g class="ha-layer" data-depth="1.2"><g class="ha-float fast dly">
-    <g class="ha-shadow-sm">
-      <rect x="330" y="44" width="88" height="36" rx="13" fill="url(#haTeal)"/>
-      <path d="M350 79 l1 11 13-11 Z" fill="#0b5952"/>
-      <rect x="343" y="56" width="52" height="6" rx="3" fill="#ffffff" opacity=".92"/>
-      <rect x="343" y="67" width="34" height="6" rx="3" fill="#ffffff" opacity=".55"/>
-    </g>
-    <g class="ha-shadow-sm">
-      <rect x="352" y="94" width="66" height="30" rx="12" fill="#ffffff" fill-opacity=".94" stroke="#e3dcc9"/>
-      <circle class="ha-pulse" cx="368" cy="109" r="3.2" fill="#0f766e"/>
-      <circle class="ha-pulse" style="animation-delay:.35s" cx="381" cy="109" r="3.2" fill="#0f766e"/>
-      <circle class="ha-pulse" style="animation-delay:.7s" cx="394" cy="109" r="3.2" fill="#0f766e"/>
-    </g>
-  </g></g>
-</svg>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= STORY ================= -->
-  <section id="story">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-tag">WHY NOW</span>
-        <h2>地元で採る時代から、<br>「いる場所」と繋がる時代へ</h2>
-        <p>人口減少と地方の過疎化で、若い世代は中核都市へ移り住む流れが続いています。これは誰のせいでもなく、止めようのない変化です。だからこそ、採用の考え方を変える会社から、前に進んでいます。</p>
-      </div>
-      <div class="story-grid">
-        <div class="story-card reveal">
-          <h3>地方と都市の、いまの姿（概念図）</h3>
-          <svg viewBox="0 0 480 300" role="img" aria-label="地方から中核都市へ人が移動する流れを示す概念図">
-            <!-- local town -->
-            <rect x="18" y="70" width="168" height="180" rx="14" fill="#f3ecdd"/>
-            <text x="102" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#5c584c">地方のまち</text>
-            <g fill="#b9b09a">
-              <rect x="42" y="196" width="34" height="38" rx="3"/><rect x="86" y="182" width="28" height="52" rx="3"/>
-              <rect x="124" y="202" width="38" height="32" rx="3"/>
-            </g>
-            <g fill="#8f8772">
-              <circle cx="60" cy="140" r="7"/><circle cx="88" cy="128" r="7"/><circle cx="118" cy="146" r="7"/><circle cx="146" cy="130" r="7"/>
-            </g>
-            <text x="102" y="272" text-anchor="middle" font-size="11" fill="#5c584c">働き手が少しずつ減っていく</text>
-            <!-- city -->
-            <rect x="296" y="46" width="168" height="204" rx="14" fill="#e2efec"/>
-            <text x="380" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5952">中核都市</text>
-            <g fill="#0f766e" opacity=".55">
-              <rect x="316" y="150" width="30" height="84" rx="3"/><rect x="356" y="118" width="34" height="116" rx="3"/>
-              <rect x="400" y="140" width="28" height="94" rx="3"/><rect x="434" y="168" width="20" height="66" rx="3"/>
-            </g>
-            <g fill="#0b5952">
-              <circle cx="330" cy="100" r="6"/><circle cx="356" cy="92" r="6"/><circle cx="382" cy="102" r="6"/>
-              <circle cx="406" cy="90" r="6"/><circle cx="428" cy="104" r="6"/><circle cx="368" cy="80" r="6"/>
-            </g>
-            <text x="380" y="272" text-anchor="middle" font-size="11" fill="#0b5952">働きたい人が集まっている</text>
-            <!-- arrows -->
-            <path d="M196 120 C 232 104, 252 104, 284 116" fill="none" stroke="#d97706" stroke-width="3.4" marker-end="url(#arr)"/>
-            <path d="M196 176 C 232 190, 252 190, 284 180" fill="none" stroke="#d97706" stroke-width="3.4" marker-end="url(#arr)"/>
-            <defs><marker id="arr" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 7 3 0 6Z" fill="#d97706"/></marker></defs>
-            <text x="240" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92580a">人の移動</text>
-          </svg>
-          <p class="fig-note">※ 人の流れを分かりやすく示したイメージ図です（特定の統計数値に基づくものではありません）。</p>
-        </div>
-        <div class="story-text">
-          <div class="story-point reveal">
-            <span class="num">1</span>
-            <div>
-              <h3>求人を出しても、応募が来ない</h3>
-              <p>働き手そのものが地域に少なくなれば、条件を工夫しても採用は難しくなります。「採れない」のは会社の魅力の問題とは限りません。</p>
-            </div>
-          </div>
-          <div class="story-point reveal d1">
-            <span class="num">2</span>
-            <div>
-              <h3>人は都市にいても、仕事は運べる</h3>
-              <p>パソコンとネット環境があれば完結する仕事は、場所を問いません。経理補助、資料作成、SNS運用、データ入力、顧客対応の下支え——切り出せる仕事は、どの会社にもあります。</p>
-            </div>
-          </div>
-          <div class="story-point reveal d2">
-            <span class="num">3</span>
-            <div>
-              <h3>副業を探す人と、ちょうど合う</h3>
-              <p>都市部には「本業の傍ら、リモートで副業をしたい」という人がたくさんいます。小さな仕事からなら、会社にも働く人にも無理がありません。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FLOW ================= -->
-  <section id="flow" class="alt-bg">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-tag">HOW IT WORKS</span>
-        <h2>まずリモートで繋がり、<br>合えば正社員へ</h2>
-        <p>いきなりの雇用は、会社にとっても働く人にとっても大きな決断です。だから順番を変えます。小さな仕事で一緒に働いてみてから、次を決める。それだけです。</p>
-      </div>
-      <div class="flow">
-        <div class="flow-step reveal">
-          <span class="step-no">STEP 1</span>
-          <h3>仕事を切り出して、載せる</h3>
-          <p>「この作業だけ頼みたい」を案件として掲載。会社のURLを入れるだけで、企業情報は自動で下書きされます。</p>
-        </div>
-        <div class="flow-step reveal d1">
-          <span class="step-no">STEP 2</span>
-          <h3>広く募集をかける</h3>
-          <p>掲載した案件は、会員数万人規模のコミュニティ掲示板や Threads・X へ発信し、副業を探す人たちに届けます。</p>
-        </div>
-        <div class="flow-step reveal d2">
-          <span class="step-no">STEP 3</span>
-          <h3>リモートで小さく働く</h3>
-          <p>副業・業務委託のかたちで、無理のない範囲からスタート。応募や連絡は企業へ直接で、当サイトは個人情報を持ちません。</p>
-        </div>
-        <div class="flow-step final reveal d3">
-          <span class="step-no">STEP 4</span>
-          <h3>相性が合えば、正社員へ</h3>
-          <p>一緒に働いた実績があるから、雇用への移行も自然に。地方の会社と都市部の人材が、長く続く関係を育てます。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FEATURES ================= -->
-  <section id="features">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-tag">FEATURES</span>
-        <h2>安心して使える、4つの仕組み</h2>
-      </div>
-      <div class="features">
-        <div class="feature reveal">
-          <span class="icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2.5" fill="#0f766e"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#0f766e" stroke-width="2.2"/><circle cx="12" cy="15" r="1.8" fill="#fff"/></svg>
-          </span>
-          <div>
-            <h3>個人情報は、一切持ちません</h3>
-            <p>このサイトが持つのは案件の情報だけ。応募・連絡は企業と働く人のあいだで直接行われます。あっせんや選考も行わない、情報の掲載と周知に徹した設計です。</p>
-          </div>
-        </div>
-        <div class="feature reveal d1">
-          <span class="icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#0f766e"/><text x="12" y="16.4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="sans-serif">G</text></svg>
-          </span>
-          <div>
-            <h3>登録はGoogleアカウント等で</h3>
-            <p>企業担当者の登録は、Googleアカウントなど普段お使いのアカウント連携のみ。新しいIDやパスワードを覚える必要も、個人情報を預ける必要もありません。</p>
-          </div>
-        </div>
-        <div class="feature reveal d2">
-          <span class="icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="3" fill="#0f766e"/><path d="M7 10h6M7 13.5h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M16.5 6.8 19 9.3l-6.2 6.2-3 .8.8-3Z" fill="#ffd9a0"/></svg>
-          </span>
-          <div>
-            <h3>URLを入れるだけで、企業情報が自動入力</h3>
-            <p>会社のホームページURLを入力すると、公開情報から社名・所在地・事業内容などを読み取り、掲載の下書きを自動で用意します。あとは仕事内容を書く（または既存の募集文を貼る）だけです。</p>
-          </div>
-        </div>
-        <div class="feature reveal d3">
-          <span class="icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 11v3.5L20 19V6L4 10.5Z" fill="#0f766e"/><path d="M7 15.5V19a2 2 0 0 0 4 0v-2.6" stroke="#0f766e" stroke-width="2"/></svg>
-          </span>
-          <div>
-            <h3>会員数<span class="big">万人</span>の掲示板へ発信</h3>
-            <p>掲載案件は、副業を探す会員が数万人集まるMDS（UR-U）の掲示板をはじめ、Threads・Xへ発信して募集をかけます。この到達手段こそが、このサイトの一番の特徴です。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= JOBS (MOCK) ================= -->
-  <section id="jobs" class="alt-bg">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-tag">EXAMPLE JOBS</span>
-        <h2>案件の例</h2>
-        <p>「こんな仕事の頼み方がある」というイメージです。どれも、リモートで切り出せる小さな仕事から始まります。</p>
-      </div>
-      <div class="jobs">
-        <article class="job reveal">
-          <div class="job-tags"><span class="tag">フルリモート</span><span class="tag amber">副業OK</span><span class="tag">週5〜10時間</span></div>
-          <h3>請求書発行と入金確認のサポート（経理補助）</h3>
-          <p class="meta">業務委託 ／ 月単位の継続依頼 ／ 報酬は企業の提示に準じます</p>
-          <p>月末月初に集中する請求まわりの作業をお願いしたい、という地方の卸売会社からの案件イメージ。会計ソフトへの入力経験がある方に向いています。</p>
-          <span class="company">北海道内の卸売業（掲載イメージ）</span>
-        </article>
-        <article class="job reveal d1">
-          <div class="job-tags"><span class="tag">フルリモート</span><span class="tag amber">未経験応相談</span><span class="tag">週3日〜</span></div>
-          <h3>店舗のInstagram投稿づくり（SNS運用補助）</h3>
-          <p class="meta">業務委託 ／ 写真素材は店舗から提供 ／ 報酬は企業の提示に準じます</p>
-          <p>忙しくて発信まで手が回らない飲食店の、投稿文と画像づくりを担う案件イメージ。地方のお店の魅力を、都市部から発信する仕事です。</p>
-          <span class="company">北海道内の飲食店（掲載イメージ）</span>
-        </article>
-        <article class="job reveal d2">
-          <div class="job-tags"><span class="tag">フルリモート</span><span class="tag amber">副業OK</span><span class="tag">スポット〜継続</span></div>
-          <h3>商品データの入力と一覧表の整備</h3>
-          <p class="meta">業務委託 ／ 納期は相談のうえ設定 ／ 報酬は企業の提示に準じます</p>
-          <p>紙やバラバラのファイルで残っている商品情報を、表計算ソフトに整理していく案件イメージ。コツコツ作業が得意な方に向いています。</p>
-          <span class="company">道外の小売業（掲載イメージ）</span>
-        </article>
-      </div>
-      <p class="mock-note">※ 上記は掲載形式を示すサンプルです。実在の企業の案件ではありません。</p>
-    </div>
-  </section>
-
-  <!-- ================= CTA ================= -->
-  <section id="cta">
-    <div class="wrap">
-      <div class="two-col">
-        <div class="cta-card cta-company reveal" id="for-company">
-          <h3>企業の方へ<br>「頼みたい仕事」はありませんか</h3>
-          <p>正社員を採る前に、まずは小さな仕事をリモートで頼んでみる。そのための掲載は、驚くほど簡単です。</p>
-          <ul class="steps-mini">
-            <li><span class="dot">1</span>Googleアカウント等で登録（個人情報の預け入れなし）</li>
-            <li><span class="dot">2</span>会社URLを入力 → 企業情報を自動で下書き</li>
-            <li><span class="dot">3</span>仕事内容を書く／既存の募集文を貼って公開</li>
-            <li><span class="dot">4</span>MDS掲示板・Threads・Xへ発信して募集</li>
-          </ul>
-          <a class="btn btn-amber" href="#for-company">案件を載せる（準備中）</a>
-        </div>
-        <div class="cta-card cta-worker reveal d1" id="for-worker">
-          <h3>働きたい方へ<br>副業から、地方と繋がる</h3>
-          <p>住む場所はそのままに、地方の会社のお手伝いをリモートで。小さく始めて、相性が合えば正社員への道も開けます。</p>
-          <ul class="steps-mini">
-            <li><span class="dot">1</span>案件はこのサイトと、MDS掲示板・Threads・Xで発信されます</li>
-            <li><span class="dot">2</span>気になる案件があれば、企業へ直接連絡（当サイトへの登録は不要です）</li>
-            <li><span class="dot">3</span>副業・業務委託で無理なくスタート</li>
-            <li><span class="dot">4</span>継続の中で、正社員雇用の相談も可能に</li>
-          </ul>
-          <a class="btn btn-ghost" href="#jobs">案件の例を見る</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= LINKS ================= -->
-  <section id="links" class="alt-bg">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-tag">PARTNERS</span>
-        <h2>つながる、2つの場所</h2>
-        <p>人手不足の解決は、人の手だけが答えではありません。自動化と、実績の見える化と合わせて、会社の次の一手を支えます。</p>
-      </div>
-      <div class="link-cards">
-        <a class="link-card reveal" href="https://aisupports.cc" target="_blank" rel="noopener">
-          <span class="ext">AISUPPORTS.CC ↗</span>
-          <h3>人が採れるまでの間は、自動化で</h3>
-          <p>問い合わせ対応や定型業務をAIで自動化する支援（AISupports）。人が足りない期間の業務を軽くしながら、リモート人材との繋がりを育てます。</p>
-        </a>
-        <a class="link-card reveal d1" href="https://jisseki.io" target="_blank" rel="noopener">
-          <span class="ext">JISSEKI.IO ↗</span>
-          <h3>解決の実績が、見える場所</h3>
-          <p>企業が確認した「解決実績」が集まるプラットフォーム、JISSEKI。ここでの案件も課題として掲載し、解決の輪を広げていきます。</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <a class="logo" href="#top">
-        <span class="logo-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="7" r="3.2" fill="#fff"/><circle cx="17" cy="17" r="3.2" fill="#ffd9a0"/><path d="M9.5 9.5 14.5 14.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </span>
-        <span class="logo-name">リモートワーク支援<small>REMOTE.AISUPPORTS.CC</small></span>
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="site-header">
+      <a href="#" class="brand" aria-label="トップページ">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>[サービス名]</span>
       </a>
-      <nav>
-        <a href="#story">なぜ今なのか</a>
-        <a href="#flow">つながり方</a>
-        <a href="#features">安心の仕組み</a>
-        <a href="#jobs">案件の例</a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="#how-it-works">仕組み</a>
+        <a href="#cases">案件の例</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#for-companies">企業さま向け</a>
+        <a href="#contact">お問い合わせ</a>
       </nav>
-      <nav>
-        <a href="https://aisupports.cc" target="_blank" rel="noopener">AISupports（自動化支援）</a>
-        <a href="https://jisseki.io" target="_blank" rel="noopener">JISSEKI（実績プラットフォーム）</a>
-      </nav>
-    </div>
-    <div class="footer-bottom">
-      <span>このサイトは個人情報を保持しません。応募・連絡は各企業へ直接お願いいたします。</span>
-      <span>© AISupports</span>
-    </div>
-  </div>
-</footer>
+    </header>
 
-<script>
-// スクロール連動でふわりと出現させる
-(function(){
-  var els = document.querySelectorAll('.reveal:not(.visible)');
-  if(!('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('visible'); }); return; }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
-    });
-  }, { threshold: 0.12 });
-  els.forEach(function(e){ io.observe(e); });
-})();
-</script>
-<script>
-// ヒーローイラストの軽量マウスパララックス（動きを減らす設定・タッチ操作では無効）
-(function(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if(!window.matchMedia('(pointer: fine)').matches) return;
-  var hero = document.querySelector('.hero');
-  var layers = document.querySelectorAll('.hero-art [data-depth]');
-  if(!hero || !layers.length) return;
-  var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
-  function render(){
-    cx += (tx - cx) * 0.08;
-    cy += (ty - cy) * 0.08;
-    layers.forEach(function(el){
-      var d = parseFloat(el.getAttribute('data-depth')) || 0;
-      el.style.transform = 'translate(' + (cx * d * 11).toFixed(2) + 'px,' + (cy * d * 8).toFixed(2) + 'px)';
-    });
-    if(Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001){ requestAnimationFrame(render); }
-    else { running = false; }
-  }
-  function kick(){ if(!running){ running = true; requestAnimationFrame(render); } }
-  hero.addEventListener('mousemove', function(e){
-    var r = hero.getBoundingClientRect();
-    tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-    ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    kick();
-  });
-  hero.addEventListener('mouseleave', function(){ tx = 0; ty = 0; kick(); });
-})();
-</script>
+    <!-- Main 2-Column Editorial Hero -->
+    <main class="hero-grid">
+      <!-- Left Column -->
+      <section class="hero-left" aria-labelledby="hero-title">
+        <p class="tagline">
+          <span class="tagline-num">(01)</span>
+          <span>北海道の企業 × 現場に来れる人材 をつなぐ場所</span>
+        </p>
+
+        <h1 id="hero-title" class="hero-headline">
+          人材不足を、<br />
+          <span class="accent-word">小さく</span>解決していく。
+        </h1>
+
+        <p class="hero-subcopy">
+          小さな仕事からつながり、お互い同意あれば、ゆくゆくは正社員雇用など。
+        </p>
+
+        <ul class="principles-list">
+          <li class="principles-item">
+            <span class="principles-idx">01</span>
+            <span>
+              <strong>北海道限定・現場主義：</strong>企業も応募者も北海道（定期的に現場へ来れる方）が基本。※企業側が問題なければ全国から応募可能
+            </span>
+          </li>
+          <li class="principles-item">
+            <span class="principles-idx">02</span>
+            <span>
+              <strong>実名アカウント必須：</strong>職務経歴書だけでは見えない人柄と信頼のため、LinkedIn・Facebook等の実名登録を必須としています
+            </span>
+          </li>
+        </ul>
+
+        <div class="cta-row">
+          <button type="button" class="btn-primary" id="ctaPostBtn">
+            <span>案件を載せる（企業さま）</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+          <a href="#cases" class="btn-secondary" id="ctaCasesBtn">
+            <span>案件の例を見る</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <p class="privacy-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>このサイトは個人情報を持ちません。応募・連絡は企業へ直接どうぞ。</span>
+        </p>
+      </section>
+
+      <!-- Right Column: Interactive Generative Hokkaido Canvas Artwork -->
+      <section class="hero-right" aria-label="北海道5都市の課題と接続プロセスのインタラクティブ可視化">
+        <!-- Top Control Bar -->
+        <div class="artwork-toolbar">
+          <div class="city-pills" role="tablist" aria-label="北海道の都市を選択">
+            <button type="button" class="city-pill is-active" data-city="0" role="tab" aria-selected="true">札幌</button>
+            <button type="button" class="city-pill" data-city="1" role="tab" aria-selected="false">根室</button>
+            <button type="button" class="city-pill" data-city="2" role="tab" aria-selected="false">旭川</button>
+            <button type="button" class="city-pill" data-city="3" role="tab" aria-selected="false">函館</button>
+            <button type="button" class="city-pill" data-city="4" role="tab" aria-selected="false">帯広</button>
+          </div>
+          <div class="playback-controls">
+            <button type="button" id="toggleTourBtn" class="ctrl-btn is-on" title="5都市を自動で順番に巡回">
+              TOUR: ON
+            </button>
+            <button type="button" id="togglePlayBtn" class="ctrl-btn" title="自動再生の一時停止・再開">
+              ❚❚ AUTO
+            </button>
+          </div>
+        </div>
+
+        <!-- Artwork Frame -->
+        <div class="artwork-frame">
+          <!-- Editorial Challenge & Proposal Card (Strictly above Canvas) -->
+          <div class="challenge-card">
+            <div class="challenge-meta">
+              <div class="meta-left">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span id="cityMetaLabel" class="meta-coords">SAPPORO // 43.06°N 141.35°E</span>
+              </div>
+              <div class="meta-right">
+                <span id="cityStepLabel" class="meta-step">01 / 05</span>
+                <div class="tour-track" aria-hidden="true">
+                  <div id="tourProgressBar" class="tour-fill"></div>
+                </div>
+              </div>
+            </div>
+            <div id="challengeRows" class="challenge-rows">
+              <div class="challenge-row">
+                <span class="badge-challenge">課題</span>
+                <span id="cityChallengeText" class="text-challenge">冬季の排雪・除雪車両における配車手配の属人化</span>
+              </div>
+              <div class="challenge-row">
+                <span class="badge-proposal">提案</span>
+                <span id="cityProposalText" class="text-proposal">気象データ連動の除雪ルート自動配車システム</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- High-DPI Interactive Hokkaido Canvas -->
+          <div class="canvas-stage" id="canvasStage">
+            <canvas id="hokkaidoCanvas"></canvas>
+          </div>
+
+          <!-- Bottom Phase Strip -->
+          <div class="phase-strip">
+            <div class="phase-grid" role="tablist" aria-label="4つのフェーズ">
+              <button type="button" class="phase-btn is-active" data-phase="0" role="tab" aria-selected="true">
+                <span class="phase-btn-head">
+                  <span class="phase-num">01</span>
+                  <span class="phase-title">輪郭</span>
+                </span>
+                <span class="phase-bar-track"><span class="phase-bar-fill" id="phaseBar0"></span></span>
+              </button>
+              <button type="button" class="phase-btn" data-phase="1" role="tab" aria-selected="false">
+                <span class="phase-btn-head">
+                  <span class="phase-num">02</span>
+                  <span class="phase-title">実名</span>
+                </span>
+                <span class="phase-bar-track"><span class="phase-bar-fill" id="phaseBar1"></span></span>
+              </button>
+              <button type="button" class="phase-btn" data-phase="2" role="tab" aria-selected="false">
+                <span class="phase-btn-head">
+                  <span class="phase-num">03</span>
+                  <span class="phase-title">往復と現場</span>
+                </span>
+                <span class="phase-bar-track"><span class="phase-bar-fill" id="phaseBar2"></span></span>
+              </button>
+              <button type="button" class="phase-btn" data-phase="3" role="tab" aria-selected="false">
+                <span class="phase-btn-head">
+                  <span class="phase-num">04</span>
+                  <span class="phase-title">共鳴</span>
+                </span>
+                <span class="phase-bar-track"><span class="phase-bar-fill" id="phaseBar3"></span></span>
+              </button>
+            </div>
+            <p id="phaseCaption" class="phase-caption">
+              地域の現場に眠る固有の課題が、静かに輪郭を現す。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- ======================================================================
+       Sections below the hero — same tokens as the hero (washi / sumi / shu)
+       ====================================================================== -->
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    .sec { width: 100%; max-width: 1400px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px); position: relative; z-index: 1; }
+    .sec + .sec { border-top: 1px solid var(--hairline); }
+    .sec-head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(32px, 4.5vw, 68px); align-items: start; margin-bottom: clamp(40px, 6vw, 72px); }
+    .sec-label { padding-top: 14px; display: inline-flex; align-items: baseline; gap: 10px; font-size: 12.5px; color: var(--ink-muted); letter-spacing: 0.06em; }
+    .sec-label em { font-family: var(--font-serif); font-style: italic; color: var(--accent-shu); font-size: 14px; letter-spacing: 0.04em; }
+    .sec-title { font-family: var(--font-serif); font-weight: 700; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
+    .sec-lead { font-size: 15px; line-height: 1.95; letter-spacing: 0.03em; color: var(--ink-muted); max-width: 36em; margin-top: 18px; }
+    .sample-note { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--ink-muted); }
+    .rv { transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+    .js .rv { opacity: 0; transform: translateY(14px); }
+    .js .rv.in { opacity: 1; transform: none; }
+    @media (max-width: 860px) { .sec-head { grid-template-columns: 1fr; align-items: start; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .js .rv { opacity: 1; transform: none; } }
+  </style>
+
+  <!-- (02) How it works -->
+  <style>
+    .steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--hairline-strong); }
+    .steps::before { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-shu); animation: rally 14s cubic-bezier(.45,0,.55,1) infinite; }
+    @keyframes rally { 0%, 4% { left: 0; } 46%, 54% { left: calc(100% - 7px); } 96%, 100% { left: 0; } }
+    .step { padding: 28px clamp(16px, 2vw, 28px) 8px 0; display: flex; flex-direction: column; gap: 14px; }
+    .step + .step { padding-left: clamp(16px, 2vw, 28px); border-left: 1px solid var(--hairline); }
+    .step-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .step-num { font-family: var(--font-mono); font-size: 11px; color: var(--accent-shu); letter-spacing: .08em; }
+    .step-who { font-size: 11px; letter-spacing: .1em; color: var(--ink-muted); border: 1px solid var(--hairline); padding: 2px 8px; border-radius: 2px; white-space: nowrap; }
+    .step h3 { font-family: var(--font-serif); font-weight: 700; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; }
+    .step p { font-size: 13.5px; line-height: 1.95; color: var(--ink-muted); letter-spacing: .02em; }
+    @media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .step:nth-child(3) { border-left: 0; padding-left: 0; } .step:nth-child(n+3) { border-top: 1px solid var(--hairline); margin-top: 20px; } }
+    @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .step + .step { border-left: 0; padding-left: 0; border-top: 1px solid var(--hairline); margin-top: 8px; } .steps::before { animation: none; } }
+  </style>
+  <section class="sec" id="how-it-works" aria-labelledby="how-title">
+    <div class="sec-head">
+      <p class="sec-label rv"><em>(02)</em>仕組み</p>
+      <div class="rv">
+        <h2 id="how-title" class="sec-title">小さく始めて、確かめて、つながる。</h2>
+        <p class="sec-lead">いきなり採用を決める必要はありません。仕事の依頼から始めて、リモートの往復と現場での時間を重ねながら、お互いを知っていきます。</p>
+      </div>
+    </div>
+    <ol class="steps" style="list-style:none">
+      <li class="step rv">
+        <div class="step-top"><span class="step-num">01</span><span class="step-who">企業</span></div>
+        <h3>小さな仕事を、載せる。</h3>
+        <p>「まず任せてみたい」業務を、小さな単位で掲載します。採用ではなく、仕事の依頼から。</p>
+      </li>
+      <li class="step rv">
+        <div class="step-top"><span class="step-num">02</span><span class="step-who">人材</span></div>
+        <h3>実名で、応募する。</h3>
+        <p>LinkedIn・Facebookなど実名登録のアカウントで応募。職務経歴書だけでは見えない人柄まで、企業が確かめられます。</p>
+      </li>
+      <li class="step rv">
+        <div class="step-top"><span class="step-num">03</span><span class="step-who">双方</span></div>
+        <h3>リモートで往復し、現場にも通う。</h3>
+        <p>普段はリモートで納品と改善を往復。定期的に現場へ足を運び、仕事の手触りを知ります。</p>
+      </li>
+      <li class="step rv">
+        <div class="step-top"><span class="step-num">04</span><span class="step-who">双方</span></div>
+        <h3>お互い同意あれば、その先へ。</h3>
+        <p>続けるかどうかは双方の合意で決めます。ゆくゆくは正社員雇用など、長い関係へ。</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- (03) Principles -->
+  <style>
+    .rules { border-top: 1px solid var(--hairline-strong); }
+    .rule { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 16px clamp(32px, 4.5vw, 68px); padding: clamp(28px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--hairline); align-items: start; }
+    .rule-name { display: flex; align-items: baseline; gap: 18px; font-family: var(--font-serif); font-weight: 700; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.35; }
+    .rule-name em { font-style: italic; font-weight: 500; color: var(--accent-shu); font-size: .7em; }
+    .rule-body { font-size: 15px; line-height: 2; letter-spacing: .03em; }
+    .rule-note { font-size: 12.5px; line-height: 1.85; color: var(--ink-muted); padding-left: 14px; border-left: 1px solid var(--accent-shu-border); }
+    @media (max-width: 860px) { .rule { grid-template-columns: 1fr; } }
+  </style>
+  <section class="sec" id="principles" aria-labelledby="rules-title">
+    <div class="sec-head">
+      <p class="sec-label rv"><em>(03)</em>決まりごと</p>
+      <div class="rv">
+        <h2 id="rules-title" class="sec-title">現場を知ること。顔が見えること。</h2>
+        <p class="sec-lead">リモートワークでも、現場を知ることはとても大切です。そして、どんな人なのかが分かること。このふたつを、このサイトの前提にしています。</p>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule rv">
+        <p class="rule-name"><em>i.</em>北海道限定・現場主義</p>
+        <p class="rule-body">企業も、リモートで応募する人も、北海道が基本です。少なくとも、定期的に現場へ来られることを前提にしています。</p>
+        <p class="rule-note">企業側が問題なければ、道外からのアクセス・応募も可能です。</p>
+      </div>
+      <div class="rule rv">
+        <p class="rule-name"><em>ii.</em>実名アカウント必須</p>
+        <p class="rule-body">エンジニアがどんな人なのかは、職務経歴書だけでは判断できません。応募には、LinkedIn・Facebookなど実名登録のアカウントを必須としています。</p>
+        <p class="rule-note">アカウントは企業が人柄を知るためのもの。このサイトが保管することはありません。</p>
+      </div>
+      <div class="rule rv">
+        <p class="rule-name"><em>iii.</em>個人情報を持たない</p>
+        <p class="rule-body">このサイトは、応募者の情報を預かりません。応募・連絡・条件のすり合わせは、企業と人材が直接おこないます。</p>
+        <p class="rule-note">仲介を挟まないぶん、最初のやりとりから相手の顔が見えます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- (04) Case examples -->
+  <style>
+    .cases-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+    .cases-nav { display: flex; gap: 8px; }
+    .cases-nav button { width: 44px; height: 44px; border: 1px solid var(--hairline-strong); border-radius: 3px; display: grid; place-items: center; transition: background-color .2s ease, color .2s ease; }
+    .cases-nav button:hover { background: var(--ink-sumi); color: var(--bg-washi); }
+    .cases-nav button:focus-visible, .case:focus-visible, .faq summary:focus-visible, .btn-primary:focus-visible, .btn-secondary:focus-visible { outline: 2px solid var(--accent-shu); outline-offset: 3px; }
+    .cases { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; }
+    .case { flex: 0 0 clamp(272px, 30%, 380px); min-width: 0; scroll-snap-align: start; border: 1px solid var(--hairline); border-radius: 4px; background: var(--bg-card); padding: 26px 24px 24px; display: flex; flex-direction: column; gap: 18px; }
+    .case-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--hairline); padding-bottom: 16px; }
+    .case-city { font-family: var(--font-serif); font-weight: 700; font-size: 26px; line-height: 1.2; }
+    .case-geo { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--ink-muted); text-align: right; }
+    .case dl { display: flex; flex-direction: column; gap: 14px; }
+    .case dt { margin-bottom: 4px; }
+    .case dd { font-size: 13.5px; line-height: 1.8; }
+    .case .is-task dd { color: var(--ink-sumi); font-weight: 500; }
+    .case .is-issue dd { color: var(--ink-muted); }
+    .case-foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
+    .chip { font-size: 11px; letter-spacing: .06em; color: var(--ink-muted); border: 1px solid var(--hairline); border-radius: 2px; padding: 3px 8px; }
+  </style>
+  <section class="sec" id="cases" aria-labelledby="cases-title">
+    <div class="sec-head">
+      <p class="sec-label rv"><em>(04)</em>案件の例</p>
+      <div class="rv">
+        <h2 id="cases-title" class="sec-title">北海道の現場から、小さな仕事を。</h2>
+        <p class="sec-lead">大きなシステム導入ではなく、現場の困りごとをひとつずつ。最初の仕事は、そのくらいの大きさで十分です。</p>
+      </div>
+    </div>
+    <div class="cases-bar">
+      <p class="sample-note">掲載イメージです（実際の募集ではありません）</p>
+      <div class="cases-nav">
+        <button type="button" id="casePrev" aria-label="前の案件"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <button type="button" id="caseNext" aria-label="次の案件"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      </div>
+    </div>
+    <div class="cases" id="caseList" tabindex="0" aria-label="案件の例の一覧"></div>
+  </section>
+
+  <!-- (05) For companies -->
+  <style>
+    .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 5vw, 96px); align-items: start; }
+    .benefits { border-top: 1px solid var(--hairline-strong); }
+    .benefit { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px 16px; padding: 24px 0; border-bottom: 1px solid var(--hairline); }
+    .benefit-idx { font-family: var(--font-mono); font-size: 11px; color: var(--accent-shu); padding-top: 6px; }
+    .benefit h3 { font-family: var(--font-serif); font-weight: 700; font-size: 19px; line-height: 1.5; }
+    .benefit p { grid-column: 2; font-size: 13.5px; line-height: 1.95; color: var(--ink-muted); }
+    .flow { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; counter-reset: f; }
+    .flow li { list-style: none; counter-increment: f; background: var(--bg-panel); border: 1px solid var(--hairline); border-radius: 3px; padding: 16px 16px 18px; font-size: 13px; line-height: 1.75; }
+    .flow li::before { content: "STEP " counter(f); display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; color: var(--accent-shu); margin-bottom: 6px; }
+    .side-cta { margin-top: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .side-cta small { font-size: 12px; color: var(--ink-muted); letter-spacing: .03em; }
+    @media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .flow { grid-template-columns: 1fr; } }
+  </style>
+  <section class="sec" id="for-companies" aria-labelledby="co-title">
+    <div class="split">
+      <div class="rv">
+        <p class="sec-label"><em>(05)</em>企業さまへ</p>
+        <h2 id="co-title" class="sec-title" style="margin-top:22px">採用の前に、<br>一緒に働いてみる。</h2>
+        <p class="sec-lead">正社員の募集は、時間もお金もかかるうえに、入社するまで相性が分かりません。まずは小さな仕事を任せてみて、仕事ぶりと人柄を見てから考えられます。</p>
+        <div class="side-cta">
+          <a href="#contact" class="btn-primary"><span>案件を載せる（企業さま）</span><span class="arrow" aria-hidden="true">→</span></a>
+          <small>掲載の条件・料金は、お問い合わせください。</small>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="benefits">
+          <div class="benefit"><span class="benefit-idx">01</span><h3>仕事ぶりを見てから、決められる。</h3><p>実際の納品とやりとりを通して、スキルも人柄も確かめられます。続けるかどうかは、お互いの同意で。</p></div>
+          <div class="benefit"><span class="benefit-idx">02</span><h3>現場を知る人と、組める。</h3><p>北海道に暮らす人、または定期的に現場へ来られる人が前提。リモートでも、現場の事情が分かる相手です。</p></div>
+          <div class="benefit"><span class="benefit-idx">03</span><h3>社内の業務が、少しずつ軽くなる。</h3><p>任せる範囲は、信頼に合わせて広げていけます。小さな仕事が積み重なるほど、社内の手は空いていきます。</p></div>
+        </div>
+        <ol class="flow">
+          <li>任せたい仕事の内容を送る</li>
+          <li>案件として掲載される</li>
+          <li>実名の応募が、企業に直接届く</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- (06) For talent -->
+  <style>
+    .checks { border-top: 1px solid var(--hairline-strong); }
+    .check { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--hairline); font-size: 15px; line-height: 1.85; }
+    .check svg { margin-top: 5px; color: var(--accent-shu); }
+    .check small { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 4px; }
+  </style>
+  <section class="sec" id="for-talent" aria-labelledby="tal-title">
+    <div class="split">
+      <div class="rv">
+        <p class="sec-label"><em>(06)</em>はたらく人へ</p>
+        <h2 id="tal-title" class="sec-title" style="margin-top:22px">地元の現場に、<br>腕をふるう場所を。</h2>
+        <p class="sec-lead">北海道の企業の困りごとに、リモートで、ときどき現場で向き合う。小さな仕事から始めて、信頼を積み重ねていけます。</p>
+      </div>
+      <div class="rv">
+        <div class="checks">
+          <p class="check"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="1.5"/></svg><span>北海道在住、または定期的に北海道の現場へ来られる方<small>企業側が問題なければ、道外からも応募できます。</small></span></p>
+          <p class="check"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="1.5"/></svg><span>LinkedIn・Facebookなど、実名登録のアカウントをお持ちの方<small>応募時に企業へ提示します。どんな人かを知ってもらうためです。</small></span></p>
+          <p class="check"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="1.5"/></svg><span>小さな仕事から、誠実に積み重ねられる方<small>応募・連絡は、各案件の企業へ直接どうぞ。</small></span></p>
+        </div>
+        <div class="side-cta"><a href="#cases" class="btn-secondary"><span>案件の例を見る</span><span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- (07) FAQ -->
+  <style>
+    .faq { border-top: 1px solid var(--hairline-strong); max-width: 920px; margin-left: auto; }
+    .faq details { border-bottom: 1px solid var(--hairline); }
+    .faq summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 36px minmax(0, 1fr) 20px; gap: 12px; align-items: baseline; padding: 24px 0; min-height: 44px; font-family: var(--font-serif); font-weight: 700; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.6; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary .q { font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--accent-shu); }
+    .faq summary .pm { position: relative; width: 12px; height: 12px; align-self: center; }
+    .faq summary .pm::before, .faq summary .pm::after { content: ""; position: absolute; left: 0; top: 5.5px; width: 12px; height: 1px; background: var(--ink-sumi); transition: transform .3s ease; }
+    .faq summary .pm::after { transform: rotate(90deg); }
+    .faq details[open] .pm::after { transform: rotate(0); }
+    .faq .a { padding: 0 32px 26px 48px; font-size: 14.5px; line-height: 2; color: var(--ink-muted); letter-spacing: .02em; }
+  </style>
+  <section class="sec" id="faq" aria-labelledby="faq-title">
+    <div class="sec-head">
+      <p class="sec-label rv"><em>(07)</em>よくある質問</p>
+      <h2 id="faq-title" class="sec-title rv">気になることを、先に。</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary><span class="q">Q.01</span>道外に住んでいても応募できますか？<span class="pm" aria-hidden="true"></span></summary><p class="a">基本は北海道在住、または定期的に現場へ来られる方が対象です。ただし、企業側が問題ないとしている案件であれば、どこからでも応募できます。</p></details>
+      <details><summary><span class="q">Q.02</span>なぜ実名アカウントが必須なのですか？<span class="pm" aria-hidden="true"></span></summary><p class="a">エンジニアがどんな人なのかは、職務経歴書だけでは判断できないからです。LinkedIn・Facebookなど実名登録のアカウントで、企業が人柄や経歴を確かめられるようにしています。</p></details>
+      <details><summary><span class="q">Q.03</span>リモートなのに、なぜ現場へ行く必要があるのですか？<span class="pm" aria-hidden="true"></span></summary><p class="a">現場を知ることが、良い仕事の近道だからです。ふだんはリモートでも、定期的に現場を見ることで、課題の本当の形が分かります。</p></details>
+      <details><summary><span class="q">Q.04</span>必ず正社員にならないといけませんか？<span class="pm" aria-hidden="true"></span></summary><p class="a">いいえ。小さな仕事から始めて、お互いに同意できた場合に、ゆくゆくは正社員雇用などを考える流れです。続けるかどうかは双方で決めます。</p></details>
+      <details><summary><span class="q">Q.05</span>個人情報はどう扱われますか？<span class="pm" aria-hidden="true"></span></summary><p class="a">このサイトは個人情報を持ちません。応募・連絡・報酬などの条件は、企業と人材が直接やりとりします。</p></details>
+      <details><summary><span class="q">Q.06</span>北海道以外の地域はありますか？<span class="pm" aria-hidden="true"></span></summary><p class="a">まずは北海道から始めます。今後は、各都道府県に特化した形で広げていく予定です。</p></details>
+    </div>
+  </section>
+
+  <!-- (08) Closing / contact -->
+  <style>
+    .closing { text-align: left; }
+    .closing-title { font-family: var(--font-serif); font-weight: 700; font-size: clamp(34px, 5vw, 72px); line-height: 1.25; letter-spacing: -0.02em; margin: 26px 0 28px; }
+    .closing-title span { color: var(--accent-shu); }
+    .closing p.lead { font-size: 15px; line-height: 2; color: var(--ink-muted); max-width: 34em; margin-bottom: 36px; }
+    .contact-line { margin-top: 28px; font-size: 13px; color: var(--ink-muted); letter-spacing: .03em; }
+    .contact-line b { color: var(--ink-sumi); font-weight: 500; font-family: var(--font-mono); font-size: 12.5px; }
+    .site-footer2 { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); position: relative; z-index: 1; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 12.5px; color: var(--ink-muted); padding: 22px 0; border-top: 1px solid var(--hairline); }
+    .foot-links a { min-height: 32px; display: inline-flex; align-items: center; }
+    .foot-links a:hover { color: var(--ink-sumi); }
+  </style>
+  <section class="sec closing" id="contact" aria-labelledby="end-title">
+    <p class="sec-label rv"><em>(08)</em>はじめる</p>
+    <h2 id="end-title" class="closing-title rv">人材不足を、<br><span>小さく</span>解決していく。</h2>
+    <p class="lead rv">まずは北海道から。現場を知る人と、地域の企業を、小さな仕事でつないでいきます。</p>
+    <div class="cta-row rv">
+      <a href="#for-companies" class="btn-primary"><span>案件を載せる（企業さま）</span><span class="arrow" aria-hidden="true">→</span></a>
+      <a href="#cases" class="btn-secondary"><span>案件の例を見る</span><span aria-hidden="true">→</span></a>
+    </div>
+    <p class="contact-line rv">お問い合わせ：<b>[メールアドレス]</b></p>
+  </section>
+
+  <div class="site-footer2">
+    <nav class="foot-links" aria-label="フッター">
+      <a href="#how-it-works">仕組み</a><a href="#principles">決まりごと</a><a href="#cases">案件の例</a><a href="#for-companies">企業さま向け</a><a href="#for-talent">はたらく人へ</a><a href="#faq">よくある質問</a><a href="#contact">お問い合わせ</a>
+    </nav>
+    <footer class="site-footer">
+      <span class="footer-left">REGIONAL BUSINESS ⇄ HOKKAIDO TALENT</span>
+      <span class="footer-right">Start small, connect directly.</span>
+    </footer>
+  </div>
+
+  <script>
+    {
+      document.documentElement.classList.add('js');
+      const CASES = [
+        ['札幌', 'SAPPORO', '43.06°N 141.35°E', '冬季の排雪・除雪車両における配車手配の属人化', '気象データ連動の除雪ルート自動配車', ['除雪・建設', 'リモート中心', '冬季は現場同行']],
+        ['根室', 'NEMURO', '43.33°N 145.58°E', '水産加工業者におけるタイムシフト管理', 'タイムシフトの自動作成', ['水産加工', 'リモート中心', '定期的に現場訪問']],
+        ['旭川', 'ASAHIKAWA', '43.77°N 142.36°E', '家具工房における職人技術と受注工程の可視化不足', '工程トラッキングと端材在庫のリアルタイム連携', ['家具・製造', 'リモート中心', '定期的に工房訪問']],
+        ['函館', 'HAKODATE', '41.77°N 140.73°E', '観光・宿泊施設における繁閑差の激しいシフトと予約管理', '需要予測に基づくシフト生成と多言語の自動案内', ['観光・宿泊', 'リモート中心', '繁忙期前に現場訪問']],
+        ['帯広', 'OBIHIRO', '42.92°N 143.20°E', '広大な畑作・酪農現場における生育・出荷データの紙管理', '圃場データ連携による収穫・出荷計画の最適化', ['農業・酪農', 'リモート中心', '収穫期に現場訪問']]
+      ];
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const list = document.getElementById('caseList');
+      list.innerHTML = CASES.map(([jp, en, geo, issue, task, chips]) => `
+        <article class="case" tabindex="-1">
+          <div class="case-head"><h3 class="case-city">${esc(jp)}</h3><p class="case-geo">${esc(en)}<br>${esc(geo)}</p></div>
+          <dl>
+            <div class="is-issue"><dt><span class="badge-challenge">課題</span></dt><dd>${esc(issue)}</dd></div>
+            <div class="is-task"><dt><span class="badge-proposal">小さな仕事</span></dt><dd>${esc(task)}</dd></div>
+          </dl>
+          <div class="case-foot">${chips.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}<span class="chip">実名アカウント必須</span></div>
+        </article>`).join('');
+      const step = (dir) => { const c = list.querySelector('.case'); if (!c) return; list.scrollBy({ left: dir * (c.getBoundingClientRect().width + 16), behavior: 'smooth' }); };
+      document.getElementById('casePrev').addEventListener('click', () => step(-1));
+      document.getElementById('caseNext').addEventListener('click', () => step(1));
+      list.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+
+      const rvs = document.querySelectorAll('.rv');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); revealObserver.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        rvs.forEach((el) => revealObserver.observe(el));
+      } else {
+        rvs.forEach((el) => el.classList.add('in'));
+      }
+    }
+  </script>
+
+
+  <!-- Non-blocking Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. Data: 5 Hokkaido Cities & 4 Narrative Phases
+         ======================================================================== */
+      const CITIES = [
+        {
+          id: 'sapporo',
+          jp: '札幌',
+          en: 'SAPPORO',
+          coords: '43.06°N 141.35°E',
+          challenge: '冬季の排雪・除雪車両における配車手配の属人化',
+          proposal: '気象データ連動の除雪ルート自動配車システム',
+          company: { x: 0.365, y: 0.595 }, // Sapporo (West-Central)
+          talent:  { x: 0.585, y: 0.495 }
+        },
+        {
+          id: 'nemuro',
+          jp: '根室',
+          en: 'NEMURO',
+          coords: '43.33°N 145.58°E',
+          challenge: '水産加工業者におけるタイムシフト管理',
+          proposal: 'タイムシフトの自動作成',
+          company: { x: 0.895, y: 0.505 }, // Nemuro (Far East)
+          talent:  { x: 0.385, y: 0.585 }
+        },
+        {
+          id: 'asahikawa',
+          jp: '旭川',
+          en: 'ASAHIKAWA',
+          coords: '43.77°N 142.36°E',
+          challenge: '家具工房における職人技術と受注工程の可視化不足',
+          proposal: '工程トラッキングと端材在庫のリアルタイム連携',
+          company: { x: 0.505, y: 0.435 }, // Asahikawa (Central-North)
+          talent:  { x: 0.695, y: 0.375 }
+        },
+        {
+          id: 'hakodate',
+          jp: '函館',
+          en: 'HAKODATE',
+          coords: '41.77°N 140.73°E',
+          challenge: '観光・宿泊施設における繁閑差の激しいシフトと予約管理',
+          proposal: '需要予測に基づく動的シフト生成と多言語自動案内',
+          company: { x: 0.255, y: 0.875 }, // Hakodate (Oshima South)
+          talent:  { x: 0.425, y: 0.655 }
+        },
+        {
+          id: 'obihiro',
+          jp: '帯広',
+          en: 'OBIHIRO',
+          coords: '42.92°N 143.20°E',
+          challenge: '広大な畑作・酪農現場における生育・出荷データの紙管理',
+          proposal: '圃場センサー連携による収穫・出荷計画の自動最適化',
+          company: { x: 0.625, y: 0.635 }, // Obihiro (Tokachi)
+          talent:  { x: 0.415, y: 0.565 }
+        }
+      ];
+
+      const PHASES = [
+        {
+          id: 0,
+          name: '輪郭',
+          en: 'CONTOUR',
+          caption: '地域の現場に眠る固有の課題が、静かに輪郭を現す。'
+        },
+        {
+          id: 1,
+          name: '実名',
+          en: 'VERIFIED',
+          caption: '匿名の霧が晴れ、LinkedIn・Facebookの実名で人柄と信頼が結ばれる。'
+        },
+        {
+          id: 2,
+          name: '往復と現場',
+          en: 'ITERATION & ON-SITE',
+          caption: '小さなリモート納品の往復と、定期的な現場訪問が確かな手触りを生む。'
+        },
+        {
+          id: 3,
+          name: '共鳴',
+          en: 'RESONANCE',
+          caption: '積み重なった信頼が共鳴し、お互いの同意のもと正社員・長期の未来へ。'
+        }
+      ];
+
+      /* ========================================================================
+         2. Authentic Hokkaido Polygon (Normalized 0..1 Space)
+            Includes Wakkanai, Shiretoko, Nemuro, Erimo, Oshima/Hakodate
+         ======================================================================== */
+      const HOKKAIDO_POLY = [
+        [0.445, 0.065], // Soya / Wakkanai
+        [0.485, 0.085], // Sarufutsu
+        [0.535, 0.165], // Esashi (Okhotsk)
+        [0.605, 0.255], // Mombetsu
+        [0.695, 0.335], // Abashiri
+        [0.775, 0.355], // Shari
+        [0.855, 0.275], // Shiretoko Cape
+        [0.865, 0.305], // Rausu
+        [0.815, 0.395], // Shibetsu
+        [0.835, 0.465], // Betsukai
+        [0.925, 0.495], // Nosappu / Nemuro Peninsula
+        [0.895, 0.535], // Hanasaki
+        [0.805, 0.555], // Akkeshi
+        [0.745, 0.585], // Kushiro
+        [0.695, 0.645], // Shiranuka / Urahoro
+        [0.635, 0.725], // Hiroo
+        [0.605, 0.815], // Cape Erimo
+        [0.575, 0.785], // Samani
+        [0.505, 0.725], // Shizunai
+        [0.435, 0.675], // Tomakomai
+        [0.375, 0.695], // Noboribetsu
+        [0.345, 0.735], // Muroran
+        [0.315, 0.705], // Uchiura Bay North
+        [0.265, 0.735], // Oshamanbe
+        [0.255, 0.795], // Mori
+        [0.295, 0.845], // Esan
+        [0.265, 0.895], // Hakodate
+        [0.235, 0.885], // Kikonai
+        [0.185, 0.945], // Matsumae
+        [0.165, 0.915], // Kaminokuni
+        [0.185, 0.835], // Esashi (Hiyama)
+        [0.175, 0.745], // Setana
+        [0.225, 0.685], // Suttsu
+        [0.255, 0.625], // Iwanai
+        [0.245, 0.575], // Shakotan Peninsula
+        [0.295, 0.575], // Otaru
+        [0.345, 0.565], // Ishikari Bay
+        [0.365, 0.495], // Atsuta
+        [0.385, 0.415], // Mashike / Rumoi
+        [0.405, 0.315], // Haboro
+        [0.415, 0.205], // Teshio
+        [0.425, 0.115]  // Noshappu
+      ];
+
+      function pointInPolygon(x, y, poly) {
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i][0], yi = poly[i][1];
+          const xj = poly[j][0], yj = poly[j][1];
+          const intersect = ((yi > y) !== (yj > y)) &&
+            (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-9) + xi);
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+
+      /* ========================================================================
+         3. DOM References & Toast Utility
+         ======================================================================== */
+      const canvas = document.getElementById('hokkaidoCanvas');
+      const stage = document.getElementById('canvasStage');
+      const ctx = canvas.getContext('2d');
+
+      const cityPills = Array.from(document.querySelectorAll('.city-pill'));
+      const phaseBtns = Array.from(document.querySelectorAll('.phase-btn'));
+      const toggleTourBtn = document.getElementById('toggleTourBtn');
+      const togglePlayBtn = document.getElementById('togglePlayBtn');
+
+      const cityMetaLabel = document.getElementById('cityMetaLabel');
+      const cityStepLabel = document.getElementById('cityStepLabel');
+      const tourProgressBar = document.getElementById('tourProgressBar');
+      const challengeRows = document.getElementById('challengeRows');
+      const cityChallengeText = document.getElementById('cityChallengeText');
+      const cityProposalText = document.getElementById('cityProposalText');
+      const phaseCaption = document.getElementById('phaseCaption');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+        }, 2800);
+      }
+
+      document.getElementById('ctaPostBtn').addEventListener('click', () => {
+        document.getElementById('for-companies').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      /* ========================================================================
+         4. Canvas State, Dot-Matrix Terrain & Physics Engine
+         ======================================================================== */
+      const COLOR_SUMI = '#1A1A18';
+      const COLOR_MUTED = '#6A6862';
+      const COLOR_SHU = '#C83E25';
+
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let cw = 640;
+      let ch = 390;
+      let mapOriginX = 0;
+      let mapOriginY = 0;
+      let mapScale = 300;
+
+      // Terrain dots generated inside Hokkaido polygon
+      let terrainDots = [];
+
+      // Anonymous -> Verified candidate nodes (Phase 02)
+      const CANDIDATES = [
+        { ox: -0.14, oy: -0.09, badge: 'in', seed: 1.1 },
+        { ox:  0.12, oy: -0.11, badge: 'fb', seed: 2.3 },
+        { ox: -0.11, oy:  0.12, badge: 'in', seed: 3.7 },
+        { ox:  0.15, oy:  0.09, badge: 'fb', seed: 4.9 }
+      ];
+
+      // Interactive ripples triggered by clicks or city/phase transitions
+      const ripples = [];
+
+      // Smoothly morphed city coordinates & physics weights
+      let currentCityIdx = 0;
+      let currentPhase = 0;
+      let phaseElapsed = 0;
+      const PHASE_DURATION = 5500; // 5.5s per phase
+
+      let isAutoPlay = true;
+      let isTourMode = true;
+
+      let activeCompany = { x: CITIES[0].company.x, y: CITIES[0].company.y };
+      let activeTalent  = { x: CITIES[0].talent.x,  y: CITIES[0].talent.y };
+      const cityWeights = [1, 0, 0, 0, 0]; // Smoothly lerped for physics morphing
+
+      // Mouse interaction
+      const pointer = { x: -9999, y: -9999, active: false };
+
+      function mapToCanvas(nx, ny) {
+        return {
+          x: mapOriginX + nx * mapScale,
+          y: mapOriginY + ny * mapScale
+        };
+      }
+
+      function buildTerrainDots() {
+        terrainDots = [];
+        const cols = 48;
+        const rows = 44;
+        for (let r = 0; r <= rows; r++) {
+          for (let c = 0; c <= cols; c++) {
+            const nx = 0.14 + (c / cols) * 0.82;
+            const ny = 0.05 + (r / rows) * 0.91;
+            if (pointInPolygon(nx, ny, HOKKAIDO_POLY)) {
+              terrainDots.push({
+                nx,
+                ny,
+                dx: 0,
+                dy: 0,
+                vx: 0,
+                vy: 0,
+                seed: (c * 13.7 + r * 29.3) % 100
+              });
+            }
+          }
+        }
+      }
+
+      function resizeCanvas() {
+        const rect = stage.getBoundingClientRect();
+        cw = Math.max(rect.width, 280);
+        ch = Math.max(rect.height, 200);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Fit Hokkaido polygon cleanly with generous editorial margins
+        mapScale = Math.min(cw * 0.88, ch * 0.94);
+        mapOriginX = (cw - mapScale) * 0.5 - mapScale * 0.04;
+        mapOriginY = (ch - mapScale) * 0.5;
+      }
+
+      function spawnRipple(x, y, color, maxR) {
+        ripples.push({
+          x,
+          y,
+          r: 4,
+          maxR: maxR || mapScale * 0.24,
+          color: color || COLOR_SHU,
+          alpha: 0.65
+        });
+      }
+
+      /* ========================================================================
+         5. UI State Updates (City & Phase Switching)
+         ======================================================================== */
+      function setCity(idx) {
+        currentCityIdx = idx;
+        const city = CITIES[currentCityIdx];
+
+        cityPills.forEach((btn, i) => {
+          const active = i === currentCityIdx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+
+        cityMetaLabel.textContent = `${city.en} // ${city.coords}`;
+        cityStepLabel.textContent = `0${currentCityIdx + 1} / 0${CITIES.length}`;
+
+        challengeRows.style.opacity = '0';
+        setTimeout(() => {
+          cityChallengeText.textContent = city.challenge;
+          cityProposalText.textContent = city.proposal;
+          challengeRows.style.opacity = '1';
+        }, 140);
+
+        const targetPos = mapToCanvas(city.company.x, city.company.y);
+        spawnRipple(targetPos.x, targetPos.y, COLOR_SHU, mapScale * 0.26);
+      }
+
+      function setPhase(idx) {
+        currentPhase = idx;
+        phaseElapsed = 0;
+
+        phaseBtns.forEach((btn, i) => {
+          const active = i === currentPhase;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+          const bar = document.getElementById(`phaseBar${i}`);
+          if (bar) {
+            bar.style.width = i < currentPhase ? '100%' : '0%';
+          }
+        });
+
+        phaseCaption.style.opacity = '0';
+        setTimeout(() => {
+          phaseCaption.textContent = PHASES[currentPhase].caption;
+          phaseCaption.style.opacity = '1';
+        }, 120);
+      }
+
+      // Bind City Pills
+      cityPills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.city);
+          if (!Number.isNaN(idx)) {
+            setCity(idx);
+            setPhase(0);
+          }
+        });
+      });
+
+      // Bind Phase Buttons
+      phaseBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.phase);
+          if (!Number.isNaN(idx)) {
+            setPhase(idx);
+          }
+        });
+      });
+
+      // Bind Tour Toggle
+      toggleTourBtn.addEventListener('click', () => {
+        isTourMode = !isTourMode;
+        toggleTourBtn.textContent = isTourMode ? 'TOUR: ON' : 'TOUR: OFF';
+        toggleTourBtn.classList.toggle('is-on', isTourMode);
+      });
+
+      // Bind Play/Pause Toggle
+      togglePlayBtn.addEventListener('click', () => {
+        isAutoPlay = !isAutoPlay;
+        togglePlayBtn.textContent = isAutoPlay ? '❚❚ AUTO' : '▶ PAUSED';
+      });
+
+      // Pointer Events on Canvas
+      stage.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.active = true;
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        pointer.active = false;
+      });
+
+      stage.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        spawnRipple(x, y, Math.random() > 0.45 ? COLOR_SHU : COLOR_SUMI, mapScale * 0.22);
+      });
+
+      /* ========================================================================
+         6. Distinct 5-City Physics Field Evaluator
+         ======================================================================== */
+      function computeCityField(dot, cx, cy, t) {
+        const dx = dot.nx - activeCompany.x;
+        const dy = dot.ny - activeCompany.y;
+        const dist = Math.hypot(dx, dy) + 1e-4;
+        const angle = Math.atan2(dy, dx);
+
+        let fx = 0, fy = 0, amp = 0;
+
+        // 0: Sapporo — Concentric urban grid waves & pulse ripples
+        if (cityWeights[0] > 0.005) {
+          const w = cityWeights[0];
+          const wave = Math.sin(dist * 34 - t * 2.8);
+          const grid = Math.cos(dot.nx * 42) * Math.sin(dot.ny * 42);
+          fx += (dx / dist) * wave * 2.4 * w;
+          fy += (dy / dist) * wave * 2.4 * w + grid * 0.8 * w;
+          amp += (wave * 0.5 + 0.5) * w;
+        }
+
+        // 1: Nemuro — Oceanic tidal sine-wave currents flowing from the east
+        if (cityWeights[1] > 0.005) {
+          const w = cityWeights[1];
+          const tide = Math.sin(dot.nx * 18 + t * 2.4 + Math.sin(dot.ny * 10) * 1.4);
+          fx += -Math.cos(dot.ny * 14 + t * 1.8) * 3.0 * w;
+          fy += tide * 2.6 * w;
+          amp += (tide * 0.5 + 0.5) * w;
+        }
+
+        // 2: Asahikawa — Crystalline hexagonal radial convergence & snowflake symmetry
+        if (cityWeights[2] > 0.005) {
+          const w = cityWeights[2];
+          const hex = Math.cos(angle * 6 + t * 0.7) * Math.sin(dist * 26 - t * 1.6);
+          fx += Math.cos(angle) * hex * 2.8 * w;
+          fy += Math.sin(angle) * hex * 2.8 * w;
+          amp += (Math.abs(hex)) * w;
+        }
+
+        // 3: Hakodate — Twin-harbor interference arcs & maritime beacon sweeps
+        if (cityWeights[3] > 0.005) {
+          const w = cityWeights[3];
+          const d2 = Math.hypot(dot.nx - (activeCompany.x + 0.08), dot.ny - (activeCompany.y - 0.05));
+          const interf = Math.sin(dist * 30 - t * 2.6) + Math.sin(d2 * 30 - t * 2.6);
+          const sweep = Math.cos(angle - t * 1.4);
+          fx += Math.cos(angle) * interf * 1.4 * w;
+          fy += Math.sin(angle) * interf * 1.4 * w;
+          amp += Math.max(0, (interf * 0.25 + 0.5) * (0.65 + 0.35 * sweep)) * w;
+        }
+
+        // 4: Obihiro — Sweeping Tokachi wind vector field & contour bands
+        if (cityWeights[4] > 0.005) {
+          const w = cityWeights[4];
+          const band = Math.sin((dot.nx * 0.75 + dot.ny * 0.65) * 20 - t * 2.0);
+          fx += (1.6 + band * 2.2) * w;
+          fy += Math.cos(dot.nx * 14 - t * 1.3) * 1.8 * w;
+          amp += (band * 0.5 + 0.5) * w;
+        }
+
+        return { fx, fy, amp };
+      }
+
+      /* ========================================================================
+         7. Bezier Helper & Main Render Loop
+         ======================================================================== */
+      function quadPoint(p0, p1, p2, t) {
+        const u = 1 - t;
+        return {
+          x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
+          y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y
+        };
+      }
+
+      let lastTime = performance.now();
+
+      function animate(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        const t = now * 0.001;
+
+        // 1. Update Phase & Auto-Tour Timers
+        if (isAutoPlay) {
+          phaseElapsed += dt * 1000;
+          const phaseRatio = Math.min(phaseElapsed / PHASE_DURATION, 1);
+
+          const activeBar = document.getElementById(`phaseBar${currentPhase}`);
+          if (activeBar) activeBar.style.width = `${phaseRatio * 100}%`;
+
+          // Overall tour progress across 5 cities × 4 phases
+          const totalSteps = CITIES.length * PHASES.length;
+          const currentStep = currentCityIdx * PHASES.length + currentPhase + phaseRatio;
+          tourProgressBar.style.width = `${(currentStep / totalSteps) * 100}%`;
+
+          if (phaseElapsed >= PHASE_DURATION) {
+            const nextPhase = (currentPhase + 1) % PHASES.length;
+            if (nextPhase === 0 && isTourMode) {
+              setCity((currentCityIdx + 1) % CITIES.length);
+            }
+            setPhase(nextPhase);
+          }
+        }
+
+        // 2. Smoothly Morph City Positions & Physics Weights
+        const targetCity = CITIES[currentCityIdx];
+        const lerpRate = 1 - Math.exp(-dt * 4.5);
+        activeCompany.x += (targetCity.company.x - activeCompany.x) * lerpRate;
+        activeCompany.y += (targetCity.company.y - activeCompany.y) * lerpRate;
+        activeTalent.x  += (targetCity.talent.x  - activeTalent.x)  * lerpRate;
+        activeTalent.y  += (targetCity.talent.y  - activeTalent.y)  * lerpRate;
+
+        for (let i = 0; i < CITIES.length; i++) {
+          const targetW = i === currentCityIdx ? 1 : 0;
+          cityWeights[i] += (targetW - cityWeights[i]) * lerpRate;
+        }
+
+        const pCompany = mapToCanvas(activeCompany.x, activeCompany.y);
+        const pTalent  = mapToCanvas(activeTalent.x, activeTalent.y);
+        const phaseProgress = Math.min(phaseElapsed / PHASE_DURATION, 1);
+
+        // 3. Clear Canvas
+        ctx.clearRect(0, 0, cw, ch);
+
+        // Subtle Architectural Grid Crosshairs
+        ctx.save();
+        ctx.strokeStyle = 'rgba(26, 26, 24, 0.045)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pCompany.x, 16);
+        ctx.lineTo(pCompany.x, ch - 16);
+        ctx.moveTo(16, pCompany.y);
+        ctx.lineTo(cw - 16, pCompany.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // 4. Render Hokkaido Dot-Matrix Terrain
+        for (let i = 0; i < terrainDots.length; i++) {
+          const dot = terrainDots[i];
+          const base = mapToCanvas(dot.nx, dot.ny);
+          const field = computeCityField(dot, pCompany.x, pCompany.y, t);
+
+          // Subtle pointer repulsion/attraction
+          let mx = 0, my = 0;
+          if (pointer.active) {
+            const pdx = base.x - pointer.x;
+            const pdy = base.y - pointer.y;
+            const pdist = Math.hypot(pdx, pdy);
+            if (pdist < 72 && pdist > 0.1) {
+              const force = (1 - pdist / 72) * 9;
+              mx = (pdx / pdist) * force;
+              my = (pdy / pdist) * force;
+            }
+          }
+
+          dot.dx += (field.fx + mx - dot.dx) * 0.14;
+          dot.dy += (field.fy + my - dot.dy) * 0.14;
+
+          const px = base.x + dot.dx;
+          const py = base.y + dot.dy;
+
+          const distToCompany = Math.hypot(px - pCompany.x, py - pCompany.y);
+          const nearBoost = Math.max(0, 1 - distToCompany / (mapScale * 0.28));
+
+          const radius = 1.15 + field.amp * 0.75 + nearBoost * 0.65;
+          const alpha = 0.14 + field.amp * 0.18 + nearBoost * 0.22;
+
+          ctx.beginPath();
+          ctx.arc(px, py, radius, 0, Math.PI * 2);
+          ctx.fillStyle = nearBoost > 0.45
+            ? `rgba(200, 62, 37, ${Math.min(0.65, alpha + 0.12)})`
+            : `rgba(26, 26, 24, ${alpha})`;
+          ctx.fill();
+        }
+
+        // 5. Phase-Specific Narrative Overlays
+        // --- PHASE 01: CONTOUR (Company Challenge Pulse) ---
+        if (currentPhase === 0) {
+          for (let k = 0; k < 3; k++) {
+            const cycle = (t * 0.55 + k / 3) % 1;
+            const r = 10 + cycle * mapScale * 0.22;
+            ctx.beginPath();
+            ctx.arc(pCompany.x, pCompany.y, r, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(200, 62, 37, ${(1 - cycle) * 0.42})`;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+        }
+
+        // --- PHASE 02: VERIFIED (Anonymous -> Real-name LinkedIn / Facebook Nodes) ---
+        if (currentPhase === 1) {
+          const clarity = Math.min(phaseProgress * 1.4, 1);
+          CANDIDATES.forEach((cand, idx) => {
+            const jitter = (1 - clarity) * 14;
+            const cx = pTalent.x + cand.ox * mapScale + Math.sin(t * 2 + cand.seed) * jitter;
+            const cy = pTalent.y + cand.oy * mapScale + Math.cos(t * 1.7 + cand.seed) * jitter;
+
+            // Subtle tether to talent center
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(pTalent.x, pTalent.y);
+            ctx.strokeStyle = `rgba(26, 26, 24, ${0.08 + clarity * 0.14})`;
+            ctx.setLineDash([2, 3]);
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Verified halo ring
+            ctx.beginPath();
+            ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(246, 245, 240, 0.92)';
+            ctx.fill();
+            ctx.strokeStyle = idx % 2 === 0
+              ? `rgba(200, 62, 37, ${0.25 + clarity * 0.65})`
+              : `rgba(26, 26, 24, ${0.25 + clarity * 0.65})`;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            // Identity badge ("in" / "fb")
+            ctx.font = '500 8.5px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = idx % 2 === 0
+              ? `rgba(200, 62, 37, ${clarity})`
+              : `rgba(26, 26, 24, ${clarity})`;
+            ctx.fillText(cand.badge, cx, cy + 0.5);
+          });
+        }
+
+        // --- PHASE 03: ITERATION & ON-SITE (Remote Bezier Streams + Solid On-Site Arc) ---
+        if (currentPhase === 2) {
+          const midX = (pCompany.x + pTalent.x) * 0.5;
+          const midY = (pCompany.y + pTalent.y) * 0.5;
+          const ctrlTop = { x: midX, y: midY - mapScale * 0.18 };
+          const ctrlBot = { x: midX, y: midY + mapScale * 0.16 };
+
+          // Dashed remote iteration paths
+          ctx.beginPath();
+          ctx.moveTo(pCompany.x, pCompany.y);
+          ctx.quadraticCurveTo(ctrlTop.x, ctrlTop.y, pTalent.x, pTalent.y);
+          ctx.strokeStyle = 'rgba(26, 26, 24, 0.22)';
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(pTalent.x, pTalent.y);
+          ctx.quadraticCurveTo(ctrlBot.x, ctrlBot.y, pCompany.x, pCompany.y);
+          ctx.strokeStyle = 'rgba(200, 62, 37, 0.32)';
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Flowing small remote deliverable particles
+          for (let s = 0; s < 4; s++) {
+            const u1 = (t * 0.45 + s * 0.25) % 1;
+            const pt1 = quadPoint(pCompany, ctrlTop, pTalent, u1);
+            ctx.beginPath();
+            ctx.arc(pt1.x, pt1.y, 2.6, 0, Math.PI * 2);
+            ctx.fillStyle = COLOR_SUMI;
+            ctx.fill();
+
+            const u2 = (t * 0.45 + s * 0.25 + 0.12) % 1;
+            const pt2 = quadPoint(pTalent, ctrlBot, pCompany, u2);
+            ctx.beginPath();
+            ctx.arc(pt2.x, pt2.y, 3.0, 0, Math.PI * 2);
+            ctx.fillStyle = COLOR_SHU;
+            ctx.fill();
+          }
+
+          // Bold solid "On-Site Visit" arc landing directly on Hokkaido company node
+          const visitCycle = (t * 0.52) % 1;
+          ctx.beginPath();
+          ctx.moveTo(pTalent.x, pTalent.y);
+          ctx.quadraticCurveTo(ctrlTop.x, ctrlTop.y - 16, pCompany.x, pCompany.y);
+          ctx.strokeStyle = 'rgba(200, 62, 37, 0.72)';
+          ctx.lineWidth = 2.0;
+          ctx.stroke();
+
+          const visitPt = quadPoint(pTalent, { x: ctrlTop.x, y: ctrlTop.y - 16 }, pCompany, visitCycle);
+          ctx.beginPath();
+          ctx.arc(visitPt.x, visitPt.y, 4.6, 0, Math.PI * 2);
+          ctx.fillStyle = COLOR_SHU;
+          ctx.fill();
+        }
+
+        // --- PHASE 04: RESONANCE (Unified Harmonic Orbital Core) ---
+        if (currentPhase === 3) {
+          const coreX = (pCompany.x + pTalent.x) * 0.5;
+          const coreY = (pCompany.y + pTalent.y) * 0.5;
+
+          // Solid bridge line
+          ctx.beginPath();
+          ctx.moveTo(pCompany.x, pCompany.y);
+          ctx.lineTo(pTalent.x, pTalent.y);
+          ctx.strokeStyle = 'rgba(200, 62, 37, 0.55)';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          // Expanding harmonic resonance rings
+          for (let rIdx = 0; rIdx < 3; rIdx++) {
+            const cycle = (t * 0.4 + rIdx / 3) % 1;
+            const rad = 14 + cycle * mapScale * 0.34;
+            ctx.beginPath();
+            ctx.arc(coreX, coreY, rad, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(200, 62, 37, ${(1 - cycle) * 0.35})`;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+
+          // Steady orbital core
+          const orbitR = 16;
+          ctx.beginPath();
+          ctx.arc(coreX, coreY, orbitR, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(26, 26, 24, 0.35)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          const ox1 = coreX + Math.cos(t * 2.2) * orbitR;
+          const oy1 = coreY + Math.sin(t * 2.2) * orbitR;
+          const ox2 = coreX + Math.cos(t * 2.2 + Math.PI) * orbitR;
+          const oy2 = coreY + Math.sin(t * 2.2 + Math.PI) * orbitR;
+
+          ctx.beginPath();
+          ctx.arc(ox1, oy1, 3.6, 0, Math.PI * 2);
+          ctx.fillStyle = COLOR_SHU;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(ox2, oy2, 3.6, 0, Math.PI * 2);
+          ctx.fillStyle = COLOR_SUMI;
+          ctx.fill();
+        }
+
+        // 6. Render Interactive Click/Transition Ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += dt * mapScale * 0.38;
+          rp.alpha *= 0.955;
+          if (rp.r >= rp.maxR || rp.alpha < 0.02) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = rp.color === COLOR_SHU
+            ? `rgba(200, 62, 37, ${rp.alpha})`
+            : `rgba(26, 26, 24, ${rp.alpha})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+
+        // 7. Render Company Node (Vermilion) & Talent Node (Sumi Ink)
+        // Company Node
+        ctx.beginPath();
+        ctx.arc(pCompany.x, pCompany.y, 12, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(200, 62, 37, 0.14)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(pCompany.x, pCompany.y, 5.2, 0, Math.PI * 2);
+        ctx.fillStyle = COLOR_SHU;
+        ctx.fill();
+
+        ctx.font = '500 10.5px "Noto Sans JP", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = COLOR_SUMI;
+        ctx.fillText(`${targetCity.jp}の企業`, pCompany.x, pCompany.y + 15);
+
+        // Talent Node (Visible from Phase 02 onward)
+        if (currentPhase >= 1) {
+          ctx.beginPath();
+          ctx.arc(pTalent.x, pTalent.y, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(26, 26, 24, 0.10)';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(pTalent.x, pTalent.y, 4.4, 0, Math.PI * 2);
+          ctx.fillStyle = COLOR_SUMI;
+          ctx.fill();
+
+          ctx.font = '500 10px "Noto Sans JP", sans-serif';
+          ctx.fillStyle = COLOR_MUTED;
+          ctx.fillText('実名人材', pTalent.x, pTalent.y + 14);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      /* ========================================================================
+         8. Initialization
+         ======================================================================== */
+      window.addEventListener('resize', resizeCanvas);
+      window.onload = function () {
+        buildTerrainDots();
+        resizeCanvas();
+        setCity(0);
+        setPhase(0);
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
 </body>
 </html>
