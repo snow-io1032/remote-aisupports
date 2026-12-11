@@ -225,6 +225,47 @@ section{padding:clamp(80px,10vw,140px) 0}
 .jisseki-points p{font-size:13.5px}
 .jisseki-points strong{display:block;font-size:14.5px;color:var(--ink)}
 @media(max-width:900px){.jisseki-card{grid-template-columns:1fr}}
+/* one-stop draft widget */
+.draft-box{margin-top:34px;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,38px)}
+.draft-box h3{font-size:clamp(19px,2.4vw,24px);margin-bottom:8px}
+.draft-box>p{color:var(--sub);font-size:14.5px;max-width:760px}
+.draft-form{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.draft-form input{flex:1 1 320px;min-height:52px;border:1px solid var(--line);border-radius:999px;padding:14px 24px;font-size:15px;background:#fff;color:var(--ink);font-family:inherit}
+.draft-form input:focus{outline:2px solid var(--accent);outline-offset:2px}
+.draft-form button,.draft-actions button{border:0;cursor:pointer;font-family:inherit}
+.draft-form button:disabled,.draft-actions button:disabled{opacity:.55;cursor:wait}
+.draft-note{margin-top:14px;font-size:13px;color:var(--sub)}
+.draft-result{margin-top:24px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:24px}
+.draft-result[hidden],.draft-done[hidden],.draft-error[hidden]{display:none}
+.draft-result .tag{display:inline-block;background:var(--accent-soft);color:var(--accent-deep);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:6px}
+.draft-result .lead{font-size:14px;color:var(--sub);margin-bottom:16px}
+.draft-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.draft-grid label{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+.draft-grid label.wide{grid-column:1/-1}
+.draft-grid input,.draft-grid select,.draft-grid textarea{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;background:#fff;color:var(--ink);font-family:inherit}
+.draft-grid textarea{min-height:84px;resize:vertical;line-height:1.7}
+.draft-consent{margin-top:20px;background:var(--ink);color:#fff;border-radius:14px;padding:20px}
+.draft-consent b{color:#e8c476}
+.draft-consent label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.8}
+.draft-consent input{width:22px;height:22px;margin-top:3px;accent-color:var(--accent);flex:none}
+.draft-consent p{font-size:13px;color:#cfd2d8;margin-top:10px;line-height:1.8}
+.draft-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;align-items:center}
+.draft-error{margin-top:16px;border-left:3px solid #b3402a;background:#fdf1ec;padding:12px 16px;font-size:14px;color:#7a2d1c}
+.draft-done{margin-top:24px;background:#fff;border:1px solid var(--line);border-left:4px solid #2e7d4f;border-radius:16px;padding:24px}
+.draft-done h4{font-size:18px;margin-bottom:8px}
+.draft-done p{font-size:14.5px;color:var(--sub);line-height:1.9}
+@media(max-width:640px){.draft-grid{grid-template-columns:1fr}}
+.posted{margin-top:34px}
+.posted h3{font-size:clamp(19px,2.4vw,24px);margin-bottom:8px}
+.posted>p{color:var(--sub);font-size:14.5px}
+.posted-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.posted-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.posted-card .meta{font-size:12px;color:var(--accent-deep);font-weight:700;letter-spacing:.06em}
+.posted-card h4{font-size:16px;margin:8px 0}
+.posted-card p{font-size:13.5px;color:var(--sub);line-height:1.8}
+.posted-empty{margin-top:16px;font-size:14px;color:var(--sub)}
+
+
 
 /* final */
 .final{background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);border-top:1px solid var(--line);padding:clamp(100px,13vw,170px) 0;text-align:center}
@@ -262,7 +303,7 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
       <a href="#how">仕組み</a>
       <a href="#cases">案件の例</a>
       <a href="#faq">よくある質問</a>
-      <a href="#company">企業さま向け</a><a href="#post">課題の掲載（JISSEKI）</a>
+      <a href="#company">企業さま向け</a><a href="#post">課題の掲載</a>
       <a href="#contact">お問い合わせ</a>
     </nav>
     <a class="btn btn-ink btn-sm hdr-cta" href="#post">案件を載せる <span class="arr">→</span></a>
@@ -402,7 +443,7 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
         <div class="flow-mini rv"><span>任せたい仕事の内容を送る</span><i>→</i><span>案件として掲載される</span><i>→</i><span>SNS・コミュニティへ発信され、応募が企業に直接届く</span></div>
         <div class="cta-row rv">
           <a class="btn btn-gold" href="#post">案件を載せる（企業さま） <span class="arr">→</span></a>
-          <p class="cta-note">掲載はJISSEKIで無料です（会社名は公開されません）。</p>
+          <p class="cta-note">掲載は無料です（会社名は公開されません）。</p>
         </div>
       </div>
     </div>
@@ -448,26 +489,68 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
 </section>
 
 
-<!-- (08) POST ON JISSEKI -->
+<!-- (08) POST -->
 <section id="post">
   <div class="wrap">
     <div class="jisseki-card rv">
       <div>
         <p class="eyebrow"><span class="no">(08)</span> 課題の掲載 — Post your challenge</p>
-        <h2>課題の掲載は、<br>JISSEKIで。</h2>
-        <p>このサイトは入口です。実際に課題を載せて、国内外のエンジニアや支援者から解決案の提案を受ける場所は、企業確認済みの解決実績マッチングサイト「JISSEKI」を使います。掲載は無料です。</p>
+        <h2>課題の掲載は、<br>このページで完結。</h2>
+        <p>自社URLを入れるだけで、AIが課題の下書きを作ります。確認して掲載すれば、このページに載り、SNSと数万人の副業希望メンバーへ発信できます。掲載は無料です。</p>
         <div class="cta-row">
-          <a class="btn btn-gold" href="https://jisseki.io/problems/new" target="_blank" rel="noopener">JISSEKIで課題を掲載する <span class="arr">↗</span></a>
-          <a class="btn btn-line" href="https://jisseki.io/" target="_blank" rel="noopener">JISSEKIを見る <span class="arr">↗</span></a>
+          <a class="btn btn-gold" href="#draftForm">URLを入れて下書きを作る <span class="arr">↓</span></a>
         </div>
       </div>
       <div class="jisseki-points">
         <div><b>01</b><p><strong>会社名は公開されません</strong>公開されるのは規模・部署・業務の内容だけ。安心して課題を出せます。</p></div>
-        <div><b>02</b><p><strong>解決実績は企業確認済み</strong>提案する側の実績は、支援先企業の確認を経たものだけが載ります。</p></div>
+        <div><b>02</b><p><strong>掲載したら、発信します</strong>SNSでの周知と、数万人の副業希望メンバーへの情報発信で、解決できる人に届けます。</p></div>
         <div><b>03</b><p><strong>解決したら、実績として残る</strong>あなたの会社の解決が、次に困っている会社の参考になります。</p></div>
       </div>
     </div>
-  </div>
+  
+    <div class="draft-box rv">
+      <h3>自社URLを入れるだけ。課題の掲載まで、ここで完結します。</h3>
+      <p>会社のWebサイトのURLを入れると、AIが事業内容から「AIで解決できる課題」の下書きを推測して作ります。内容を確認・修正して、そのままこの画面で掲載できます。別のサイトへ移動する必要はありません。会社名やURLが公開されることはなく、確認なしに掲載されることもありません。</p>
+      <form class="draft-form" id="draftForm">
+        <input type="url" id="draftUrl" placeholder="https://example.co.jp" aria-label="会社のWebサイトURL" required>
+        <button type="submit" class="btn btn-gold" id="draftBtn">下書きを作る <span class="arr">→</span></button>
+      </form>
+      <p class="draft-note">掲載は無料です。下書きは推測のため、実態と違うところはその場で修正できます。</p>
+      <div class="draft-error" id="draftError" hidden></div>
+      <div class="draft-result" id="draftResult" hidden>
+        <span class="tag">AIが推測した下書き</span>
+        <p class="lead">内容をご確認ください。直したいところは、そのまま書き換えられます。</p>
+        <div class="draft-grid">
+          <label>業種<select id="fIndustry"></select></label>
+          <label>従業員規模<select id="fEmployeeRange"></select></label>
+          <label class="wide">改善したい業務<input id="fTargetWorkflow" maxlength="160"></label>
+          <label class="wide">困っている業務<textarea id="fRawProblem" maxlength="2000"></textarea></label>
+          <label class="wide">現在の対応方法<textarea id="fCurrentProcess" maxlength="2000"></textarea></label>
+          <label class="wide">実現したい状態<textarea id="fDesiredOutcome" maxlength="2000"></textarea></label>
+          <label class="wide">連絡先メール（任意・公開されません）<input id="fContactEmail" type="email" placeholder="提案が届いたらお知らせします"></label>
+        </div>
+        <div class="draft-consent">
+          <label><input type="checkbox" id="fConsent"><span>この課題を、<b>SNSでの周知</b>と、<b>リモートワークに興味のある数万人の副業希望メンバーへの発信</b>に使ってよい</span></label>
+          <p>載せて待つだけではなく、解決できる人に届けに行くのがリモきたの特徴です。発信では会社名は出しません。チェックしなくても掲載はできます（その場合は発信しません）。</p>
+        </div>
+        <div class="draft-actions">
+          <button type="button" class="btn btn-gold" id="draftPublish">この内容で掲載する <span class="arr">→</span></button>
+          
+        </div>
+      </div>
+      <div class="draft-done" id="draftDone" hidden>
+        <h4>掲載が完了しました。</h4>
+        <p id="draftDoneText"></p>
+      </div>
+    </div>
+
+    <div class="posted rv">
+      <h3>掲載中の課題</h3>
+      <p>企業名は公開されません。規模・業種・課題の内容だけが載ります。解決できそうな課題があれば、運営までご連絡ください。</p>
+      <div class="posted-grid" id="postedGrid"></div>
+      <p class="posted-empty" id="postedEmpty" hidden>現在掲載中の課題はありません。最初の1件を載せてみませんか。</p>
+    </div>
+</div>
 </section>
 
 <!-- (09) FINAL -->
@@ -488,7 +571,7 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
   <div class="wrap">
     <nav class="foot-links">
       <a href="#how">仕組み</a><a href="#principles">決まりごと</a><a href="#cases">案件の例</a>
-      <a href="#company">企業さま向け</a><a href="#post">課題の掲載（JISSEKI）</a><a href="#workers">はたらく人へ</a><a href="#faq">よくある質問</a><a href="#contact">お問い合わせ</a>
+      <a href="#company">企業さま向け</a><a href="#post">課題の掲載</a><a href="#workers">はたらく人へ</a><a href="#faq">よくある質問</a><a href="#contact">お問い合わせ</a>
     </nav>
     <p class="foot-big">リモきた</p>
     <div class="foot-meta">
@@ -805,6 +888,86 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
   setFocus(0);
   setPhase(0);
   if (reduced){ draw(performance.now()); } else { requestAnimationFrame(loop); }
+})();
+</script>
+
+<script>
+(function(){
+  var API='https://jisseki.io/api/trpc/matching.problems.';
+  var form=document.getElementById('draftForm'); if(!form) return;
+  var input=document.getElementById('draftUrl'), btn=document.getElementById('draftBtn');
+  var err=document.getElementById('draftError'), box=document.getElementById('draftResult');
+  var done=document.getElementById('draftDone'), doneText=document.getElementById('draftDoneText');
+  var publish=document.getElementById('draftPublish');
+  var industries=['製造業','建設・不動産','小売・卸売','医療・福祉','IT・情報通信','士業・コンサルティング','宿泊・飲食','教育','その他'];
+  var ranges=['1〜9名','10〜49名','50〜99名','100〜299名','300名以上'];
+  var draft=null;
+  function fill(id,opts,val){var el=document.getElementById(id);el.innerHTML=opts.map(function(o){return '<option'+(o===val?' selected':'')+'>'+o+'</option>';}).join('');}
+  function val(id){return document.getElementById(id).value.trim();}
+  function call(name,payload){
+    return fetch(API+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({json:payload})})
+      .then(function(r){return r.json();})
+      .then(function(data){
+        var d=data&&data.result&&data.result.data&&data.result.data.json;
+        if(!d) throw new Error((data&&data.error&&data.error.json&&data.error.json.message)||'処理に失敗しました。');
+        return d;
+      });
+  }
+  function showError(e){err.textContent=e.message||'処理に失敗しました。';err.hidden=false;}
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); err.hidden=true; box.hidden=true; done.hidden=true;
+    btn.disabled=true; btn.textContent='下書きを作成中…';
+    call('draftFromUrl',{url:input.value.trim()}).then(function(d){
+      draft=d;
+      fill('fIndustry',industries,d.industry); fill('fEmployeeRange',ranges,d.employeeRange);
+      document.getElementById('fTargetWorkflow').value=d.targetWorkflow||'';
+      document.getElementById('fRawProblem').value=d.rawProblem||'';
+      document.getElementById('fCurrentProcess').value=d.currentProcess||'';
+      document.getElementById('fDesiredOutcome').value=d.desiredOutcome||'';
+      box.hidden=false; box.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }).catch(showError).finally(function(){btn.disabled=false;btn.innerHTML='下書きを作る <span class="arr">→</span>';});
+  });
+  publish.addEventListener('click',function(){
+    if(!draft) return;
+    err.hidden=true; publish.disabled=true; publish.textContent='掲載中…';
+    var consent=document.getElementById('fConsent').checked;
+    var payload={
+      industry:val('fIndustry'), employeeRange:val('fEmployeeRange'),
+      businessArea:draft.businessArea, targetDepartment:draft.targetDepartment,
+      targetWorkflow:val('fTargetWorkflow'), rawProblem:val('fRawProblem'),
+      currentProcess:val('fCurrentProcess'), desiredOutcome:val('fDesiredOutcome'),
+      contactEmail:val('fContactEmail'),
+      distributionConsent:consent, source:'remokita'
+    };
+    call('submit',payload).then(function(res){
+      return call('confirm',{id:res.id,challengeCategory:res.summary.challengeCategory});
+    }).then(function(){
+      box.hidden=true;
+      doneText.textContent=consent
+        ? 'ありがとうございます。課題の掲載が完了し、SNSでの周知と、数万人の副業希望メンバーへの発信を行います。会社名は公開されません。'
+        : '課題の掲載が完了しました。発信の同意がなかったため、SNS・メンバーへの発信は行いません。会社名は公開されません。';
+      done.hidden=false; done.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }).catch(showError).finally(function(){publish.disabled=false;publish.innerHTML='この内容で掲載する <span class="arr">→</span>';});
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var grid=document.getElementById('postedGrid'); if(!grid) return;
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  fetch('https://jisseki.io/api/trpc/matching.problems.publicList?input='+encodeURIComponent(JSON.stringify({json:null})))
+    .then(function(r){return r.json();})
+    .then(function(data){
+      var list=data&&data.result&&data.result.data&&data.result.data.json;
+      if(!list||!list.length){document.getElementById('postedEmpty').hidden=false;return;}
+      grid.innerHTML=list.map(function(p){
+        return '<article class="posted-card"><p class="meta">'+esc(p.industry)+'／'+esc(p.employeeRange)+'</p>'
+          +'<h4>'+esc(p.title)+'</h4><p>'+esc(p.aiSummary)+'</p>'
+          +'<p style="margin-top:10px"><strong>実現したい状態：</strong>'+esc(p.desiredOutcome)+'</p></article>';
+      }).join('');
+    })
+    .catch(function(){document.getElementById('postedEmpty').hidden=false;});
 })();
 </script>
 </body>
