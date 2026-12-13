@@ -73,6 +73,12 @@ nav.main a:hover::after{transform:scaleX(1);transform-origin:left}
 .hero-points .pt b{font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--accent);padding-top:4px}
 .hero-points .pt strong{display:block;font-size:13.5px;color:var(--ink)}
 .hero-note{margin-top:16px;font-size:12.5px;color:var(--mute)}
+.hero-draft{margin-top:30px;background:#fff;border:1.5px solid var(--accent);border-radius:20px;padding:20px 22px;max-width:620px;box-shadow:0 10px 30px rgba(183,121,31,.14)}
+.hero-draft .hd-label{font-size:17px;font-weight:700;color:var(--ink)}
+.hero-draft .hd-label .gold{color:var(--accent)}
+.hero-draft p{font-size:13px;color:var(--sub);margin-top:4px}
+.hero-draft .draft-form{margin-top:14px}
+.hero-draft .draft-form input{flex:1 1 240px}
 
 /* interactive map panel */
 .map-panel{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 40px 80px -48px rgba(40,30,10,.35);overflow:hidden;display:flex;flex-direction:column;min-height:580px}
@@ -321,6 +327,14 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
       <div class="hero-ctas rv d3">
         <a class="btn btn-gold" href="#post">案件を載せる（企業さま） <span class="arr">→</span></a>
         <a class="btn btn-line" href="#cases">案件の例を見る <span class="arr">→</span></a>
+      </div>
+      <div class="hero-draft rv d3">
+        <p class="hd-label">自社URLを入れるだけ。<span class="gold">課題を自動で生成</span>します。</p>
+        <p>AIが事業内容から「リモートで頼める仕事」の下書きを推測します。確認・修正してから掲載でき、会社名は公開されません。</p>
+        <form class="draft-form" id="heroDraftForm">
+          <input type="url" id="heroDraftUrl" placeholder="https://example.co.jp" aria-label="会社のWebサイトURL" required>
+          <button type="submit" class="btn btn-gold">課題を自動で生成 <span class="arr">→</span></button>
+        </form>
       </div>
       <div class="hero-points rv d3">
         <div class="pt"><b>01</b><p><strong>北海道限定・現場主義</strong>企業も応募者も北海道（定期的に現場へ来れる方）が基本。※企業側が問題なければ全国から応募可能</p></div>
@@ -896,6 +910,12 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
 (function(){
   var API='https://jisseki.io/api/trpc/matching.problems.';
   var form=document.getElementById('draftForm'); if(!form) return;
+  var heroForm=document.getElementById('heroDraftForm');
+  if(heroForm){heroForm.addEventListener('submit',function(e){e.preventDefault();
+    document.getElementById('draftUrl').value=document.getElementById('heroDraftUrl').value.trim();
+    form.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(function(){form.requestSubmit();},450);
+  });}
   var input=document.getElementById('draftUrl'), btn=document.getElementById('draftBtn');
   var err=document.getElementById('draftError'), box=document.getElementById('draftResult');
   var done=document.getElementById('draftDone'), doneText=document.getElementById('draftDoneText');
