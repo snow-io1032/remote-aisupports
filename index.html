@@ -921,6 +921,10 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
   var done=document.getElementById('draftDone'), doneText=document.getElementById('draftDoneText');
   var publish=document.getElementById('draftPublish');
   var manual=document.getElementById('manualEntry');
+  var qs=new URLSearchParams(location.search);
+  if(qs.get('url')){input.value=qs.get('url');
+    setTimeout(function(){form.scrollIntoView({behavior:'smooth',block:'center'});form.requestSubmit();},600);}
+  else if(qs.get('manual')){setTimeout(function(){if(manual)manual.click();},600);}
   if(manual){manual.addEventListener('click',function(e){e.preventDefault();err.hidden=true;done.hidden=true;
     draft={businessArea:'corporate-planning-backoffice',targetDepartment:'cross-functional'};
     fill('fIndustry',industries,'その他');fill('fEmployeeRange',ranges,'10〜49名');
