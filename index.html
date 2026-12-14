@@ -990,7 +990,7 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
   var grid=document.getElementById('postedGrid'); if(!grid) return;
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   window.__reloadPosted=function(){
-  fetch('https://jisseki.io/api/trpc/matching.problems.publicList?input='+encodeURIComponent(JSON.stringify({json:null})))
+  fetch('https://jisseki.io/api/trpc/matching.problems.publicList?input='+encodeURIComponent(JSON.stringify({json:null}))+'&_='+Date.now(),{cache:'no-store'})
     .then(function(r){return r.json();})
     .then(function(data){
       var list=data&&data.result&&data.result.data&&data.result.data.json;
