@@ -530,10 +530,10 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
         <input type="url" id="draftUrl" placeholder="https://example.co.jp" aria-label="会社のWebサイトURL" required>
         <button type="submit" class="btn btn-gold" id="draftBtn">下書きを作る <span class="arr">→</span></button>
       </form>
-      <p class="draft-note">掲載は無料です。下書きは推測のため、実態と違うところはその場で修正できます。</p>
+      <p class="draft-note">掲載は無料です。下書きは推測のため、実態と違うところはその場で修正できます。URLがなくても、<a href="#" id="manualEntry" style="color:var(--accent);font-weight:700">課題を直接入力して掲載</a>できます。</p>
       <div class="draft-error" id="draftError" hidden></div>
       <div class="draft-result" id="draftResult" hidden>
-        <span class="tag">AIが推測した下書き</span>
+        <span class="tag" id="draftTag">AIが推測した下書き</span>
         <p class="lead">内容をご確認ください。直したいところは、そのまま書き換えられます。</p>
         <div class="draft-grid">
           <label>業種<select id="fIndustry"></select></label>
@@ -920,6 +920,15 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
   var err=document.getElementById('draftError'), box=document.getElementById('draftResult');
   var done=document.getElementById('draftDone'), doneText=document.getElementById('draftDoneText');
   var publish=document.getElementById('draftPublish');
+  var manual=document.getElementById('manualEntry');
+  if(manual){manual.addEventListener('click',function(e){e.preventDefault();err.hidden=true;done.hidden=true;
+    draft={businessArea:'corporate-planning-backoffice',targetDepartment:'cross-functional'};
+    fill('fIndustry',industries,'その他');fill('fEmployeeRange',ranges,'10〜49名');
+    ['fTargetWorkflow','fRawProblem','fCurrentProcess','fDesiredOutcome','fContactEmail'].forEach(function(id){document.getElementById(id).value='';});
+    document.getElementById('draftTag').textContent='課題の入力';
+    box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'nearest'});
+    document.getElementById('fTargetWorkflow').focus();
+  });}
   var industries=['製造業','建設・不動産','小売・卸売','医療・福祉','IT・情報通信','士業・コンサルティング','宿泊・飲食','教育','その他'];
   var ranges=['1〜9名','10〜49名','50〜99名','100〜299名','300名以上'];
   var draft=null;
@@ -967,7 +976,10 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
       doneText.textContent=consent
         ? 'ありがとうございます。課題の掲載が完了し、SNSでの周知と、数万人の副業希望メンバーへの発信を行います。会社名は公開されません。'
         : '課題の掲載が完了しました。発信の同意がなかったため、SNS・メンバーへの発信は行いません。会社名は公開されません。';
-      done.hidden=false; done.scrollIntoView({behavior:'smooth',block:'nearest'});
+      done.hidden=false;
+      if(window.__reloadPosted){window.__reloadPosted();}
+      var posted=document.querySelector('.posted');
+      setTimeout(function(){if(posted)posted.scrollIntoView({behavior:'smooth',block:'start'});},600);
     }).catch(showError).finally(function(){publish.disabled=false;publish.innerHTML='この内容で掲載する <span class="arr">→</span>';});
   });
 })();
@@ -977,6 +989,7 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
 (function(){
   var grid=document.getElementById('postedGrid'); if(!grid) return;
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  window.__reloadPosted=function(){
   fetch('https://jisseki.io/api/trpc/matching.problems.publicList?input='+encodeURIComponent(JSON.stringify({json:null})))
     .then(function(r){return r.json();})
     .then(function(data){
@@ -989,6 +1002,8 @@ footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);pa
       }).join('');
     })
     .catch(function(){document.getElementById('postedEmpty').hidden=false;});
+  };
+  window.__reloadPosted();
 })();
 </script>
 </body>
